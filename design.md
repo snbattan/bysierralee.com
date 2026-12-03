@@ -8,31 +8,25 @@ Brand in one line: **lifting heavy & living intentionally.** Embody: strong, tru
 
 ## 1. Color tokens
 
-| Token | Value | Role |
-|---|---|---|
-| `--blue` | `#1A66FB` | Primary. Royal/cobalt blue. Headlines, rules, links, key surfaces. |
-| `--pink` | `#F72585` | Rationed. Barbie pink is for truly special accents only — and the kiss 💋, its signature appearance. Blue does the everyday accent work; pink shows up rarely, on purpose. Never a background wash. |
-| `--black` | `#000000` | Ink and grounding surfaces. |
-| `--white` | `#FFFFFF` | Text on dark, and breathing room. The base is `--night`, not white. |
+- **`--blue` — `#1A66FB`.** Primary. Royal/cobalt blue. Headlines, rules, links, key surfaces.
+- **`--pink` — `#F72585`.** Rationed. Barbie pink is for truly special accents only — and the kiss 💋, its signature appearance. Blue does the everyday accent work; pink shows up rarely, on purpose. Never a background wash.
+- **`--black` — `#000000`.** Ink and grounding surfaces.
+- **`--white` — `#FFFFFF`.** Text on dark, and breathing room. The base is `--night`, not white.
 
 Derived tints (the only washes allowed — always derived from the brand colors, never a new hue):
 
-| Token | Value | Role |
-|---|---|---|
-| `--blue-10` | `rgba(26,102,251,.1)` | Tint wash behind BODY sections (use sparingly). |
-| `--blue-35` | `rgba(26,102,251,.35)` | Highlighter sweeps on dark (the 10% tint disappears on black). |
-| `--pink-10` | `rgba(247,37,133,.1)` | Tint wash for a single statement moment. |
+- **`--blue-10` — `rgba(26,102,251,.1)`.** Tint wash behind BODY sections (use sparingly).
+- **`--blue-35` — `rgba(26,102,251,.35)`.** Highlighter sweeps on dark (the 10% tint disappears on black).
+- **`--pink-10` — `rgba(247,37,133,.1)`.** Tint wash for a single statement moment.
 
 Dark base (the atmosphere layer — set by Sierra, Dec 3, 2026: dark-mode blacks that move into blue, matching the leopard's coloring; no warm layer):
 
-| Token | Value | Role |
-|---|---|---|
-| `--night` | `#05070D` | The base. Blue-black — every page sits on it. |
-| `--night-2` | `#0A1020` | Raised surfaces: cards, tiles, the rail backdrop. |
-| `--blue-deep` | `#0B2A6B` | The gradient stop: black moves into blue through this. Glows, bands, the closet entrance. |
-| `--ink-80` | `rgba(255,255,255,.82)` | Secondary text on dark. |
-| `--ink-60` | `rgba(255,255,255,.6)` | Captions, metadata on dark. |
-| `--line` | `rgba(255,255,255,.14)` | Hairlines, card borders on dark. |
+- **`--night` — `#05070D`.** The base. Blue-black — every page sits on it.
+- **`--night-2` — `#0A1020`.** Raised surfaces: cards, tiles, the rail backdrop.
+- **`--blue-deep` — `#0B2A6B`.** The gradient stop: black moves into blue through this. Glows, bands, the closet entrance.
+- **`--ink-80` — `rgba(255,255,255,.82)`.** Secondary text on dark.
+- **`--ink-60` — `rgba(255,255,255,.6)`.** Captions, metadata on dark.
+- **`--line` — `rgba(255,255,255,.14)`.** Hairlines, card borders on dark.
 
 **Color rules**
 - ≤3 brand colors per view + 1 statement piece.
@@ -42,23 +36,19 @@ Dark base (the atmosphere layer — set by Sierra, Dec 3, 2026: dark-mode blacks
 
 ## 2. Typography
 
-| Token | Font | Use |
-|---|---|---|
-| `--font-display` | **TAN Nimbus** | Display headlines, the big editorial moments, page titles. Non-caps, as the brand uses it. |
-| `--font-sans` | **League Spartan** | Everything else: body, UI, captions, buttons. Weights 400 / 500 / 600 / 700. |
-| `--font-sign` | **Permanent Marker** | Sign-offs only ("Believe it until you become it"), one per page at most. Never body text. Site-only substitution (Sierra, Dec 3, 2026): Permanent Marker replaces the brand's Holiday script on the website. |
+- **`--font-display` — TAN Nimbus.** Display headlines, the big editorial moments, page titles. Non-caps, as the brand uses it.
+- **`--font-sans` — League Spartan.** Everything else: body, UI, captions, buttons. Weights 400 / 500 / 600 / 700.
+- **`--font-sign` — Permanent Marker.** Sign-offs only ("Believe it until you become it"), one per page at most. Never body text. Site-only substitution (Sierra, Dec 3, 2026): Permanent Marker replaces the brand's Holiday script on the website.
 
 Type scale (fluid, `clamp`):
 
-| Token | Size | Line-height | Use |
-|---|---|---|---|
-| `--text-hero` | `clamp(3.5rem, 12vw, 9rem)` | 0.95 | Home hero only. |
-| `--text-display` | `clamp(2.5rem, 7vw, 5rem)` | 1.0 | Page titles (TAN Nimbus). |
-| `--text-h2` | `clamp(1.75rem, 4vw, 2.75rem)` | 1.05 | Section heads. |
-| `--text-h3` | `1.25rem` | 1.2 | Card titles, League Spartan 600. |
-| `--text-body` | `1.0625rem` | 1.6 | Body copy, League Spartan 400. |
-| `--text-small` | `0.875rem` | 1.5 | Captions, metadata, League Spartan 500. |
-| `--text-button` | `1rem` | 1 | Buttons, League Spartan 600, letter-spacing `0.02em`. |
+- **`--text-hero`** — `clamp(3.5rem, 12vw, 9rem)`, line-height 0.95. Home hero only.
+- **`--text-display`** — `clamp(2.5rem, 7vw, 5rem)`, line-height 1.0. Page titles (TAN Nimbus).
+- **`--text-h2`** — `clamp(1.75rem, 4vw, 2.75rem)`, line-height 1.05. Section heads.
+- **`--text-h3`** — `1.25rem`, line-height 1.2. Card titles, League Spartan 600.
+- **`--text-body`** — `1.0625rem`, line-height 1.6. Body copy, League Spartan 400.
+- **`--text-small`** — `0.875rem`, line-height 1.5. Captions, metadata, League Spartan 500.
+- **`--text-button`** — `1rem`, line-height 1. Buttons, League Spartan 600, letter-spacing `0.02em`.
 
 Font status: TAN Nimbus — **in hand** (Sierra supplied the TTF Dec 3, 2026; converted to WOFF2, in the repo at `public/fonts/TAN-Nimbus.woff2`). League Spartan and Permanent Marker are Google Fonts, self-hosted via fontsource — no third-party font CDN at runtime. Fallback while loading: display → `Georgia, serif`.
 
@@ -90,14 +80,12 @@ Base unit `8px`; spacing tokens `--space-1: 8px` … `--space-12: 96px`. Radius 
 
 **Device map (design and test at every band):**
 
-| Band | Width | Notes |
-|---|---|---|
-| Smallest phone | 320–430px | The floor. Nothing essential may require more than 320px. |
-| Large phone / Duo single screen | 431–767px | Surface Duo pane ≈540px lives here. |
-| Tablet / Duo spanned | 768–1113px | Duo spanned ≈1114px: two panes + hinge — **nothing important sits under the hinge**; use the viewport-segment media features when spanned. |
-| Laptop | 1024–1440px | The design's home band; small-laptop check is a quality gate. |
-| Wide | 1441–1920px | Content max grows to `1440px`. |
-| Extra wide | 1921px+ | Content stays capped; the extra room goes to the giant words, full-bleed blue fields, and leopard bands — never to longer text lines. |
+- **Smallest phone — 320–430px.** The floor. Nothing essential may require more than 320px.
+- **Large phone / Duo single screen — 431–767px.** A Surface Duo pane (≈540px) lives here.
+- **Tablet / Duo spanned — 768–1113px.** Duo spanned ≈1114px: two panes + hinge — **nothing important sits under the hinge**; use the viewport-segment media features when spanned.
+- **Laptop — 1024–1440px.** The design's home band; the small-laptop check is a quality gate.
+- **Wide — 1441–1920px.** Content max grows to `1440px`.
+- **Extra wide — 1921px+.** Content stays capped; the extra room goes to the giant words, full-bleed blue fields, and leopard bands — never to longer text lines.
 
 **Global rules:** text column never exceeds `680px` (~70ch) at any width; type is fluid (`clamp`, §2) at every band; touch targets ≥44px; photos ship in responsive sizes; the sphere sizes in `vmin` so it behaves on a phone, a Duo pane, and a monitor alike.
 

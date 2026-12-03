@@ -1,6 +1,6 @@
 # design.md — bysierralee.com
 
-The design system for Sierra Lee's portfolio, built in Source by Webflow. One rule above all: **every page must feel like her brand moodboards** — the same system as the @bysierralee Instagram grid, at website scale. If a screen could not sit next to her grid and look made by the same hand, it is off-brand.
+The design system for Sierra Lee's portfolio — built with Astro + Tailwind, hosted on Webflow Cloud, moving into Source at its Feb 1, 2027 GA (§9). One rule above all: **every page must feel like her brand moodboards** — the same system as the @bysierralee Instagram grid, at website scale. If a screen could not sit next to her grid and look made by the same hand, it is off-brand.
 
 Brand in one line: **lifting heavy & living intentionally.** Embody: strong, trustworthy, supportive. Highest self: sophisticated, fit, polished, clean, capable, kind, no-nonsense, confident.
 
@@ -162,7 +162,7 @@ The site is built as Sierra's own app in her GitHub repository with **Astro + Ta
 
 ## 10. Quality bars (nothing is done until these pass)
 
-- Checked on a phone and a small laptop, every page.
+- Checked at every band of the §4 device map — smallest phone, Duo (single and spanned), small laptop, extra wide — every page.
 - Contrast per §1; keyboard navigation works; alt text on every photo; reduced-motion per §5.
 - Performance: photos optimized (WebP, sized to their slot); the sphere must not jank a mid-range phone — if it does, it ships in its lighter form.
 - SEO/AEO: real titles and descriptions, OG image per page, structured data — her own site should prove her day job.

@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+// The Closet is ONE feature (design.md §7): browsing the rail, the
+// full-fits runway, and — phase 2 — the fitting room. Inventory lives in
+// the `pieces` and `fits` content collections so the rail updates without
+// a rebuild, and ports to the Source CMS later (design.md §9).
+const pieces = await getCollection('pieces');
+const fits = await getCollection('fits');
+const categories = ['Gym', 'Work', 'Date Night', 'Leisure'] as const;
+---
+
+<BaseLayout
+  title="The Closet"
+  description="Sierra Lee's closet — full fits, the pieces behind them, sorted by Gym, Work, Date Night, and Leisure."
+>
+  <section class="mx-auto w-full max-w-[var(--content-max)] px-4 pt-10 pb-12">
+    <h1 class="font-display text-display leading-none text-black">the closet</h1>
+    <p class="max-w-[var(--column-max)] pt-6 text-body text-ink-80">
+      Everything I actually wear, on rails. Scroll to fill them, tap a piece
+      to flip through it, and see the full fits they build.
+    </p>
+    <p class="max-w-[var(--column-max)] pt-4 text-body text-ink-80">
+      The rails are still filling up — every piece gets photographed and
+      catalogued before it hangs here, so this page grows as the catalogue does.
+    </p>
+
+    {
+      categories.map((category) => {
+        const rail = pieces.filter((piece) => piece.data.category === category);
+        return (
+          <section class="pt-12" aria-label={`${category} rail`}>
+            <h2 class="text-h2 font-semibold text-blue">{category}</h2>
+            <hr class="mt-3 border-line" />
+            {rail.length === 0 ? (
+              <p class="pt-4 text-small text-ink-60">This rail is next in line for cataloguing.</p>
+            ) : (
+              <ul class="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3">
+                {rail.map((piece) => (
+                  <li class="rounded-card bg-white p-5 shadow-soft">
+                    <p class="text-h3 font-semibold">{piece.data.name}</p>
+                    <p class="pt-1 text-small text-ink-60">
+                      {piece.data.brand} · {piece.data.type}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })
+    }
+
+    <section class="pt-12" aria-label="Full fits">
+      <h2 class="text-h2 font-semibold text-blue">Full fits</h2>
+      <hr class="mt-3 border-line" />
+      {
+        fits.length === 0 ? (
+          <p class="pt-4 text-small text-ink-60">Fits land here as pieces get catalogued.</p>
+        ) : (
+          <ul class="grid gap-4 pt-6 sm:grid-cols-2">
+            {fits.map((fit) => (
+              <li class="rounded-card bg-white p-5 shadow-soft">
+                <p class="text-h3 font-semibold">{fit.data.name}</p>
+                <p class="pt-1 text-small text-ink-60">{fit.data.pieces.join(' · ')}</p>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <p class="max-w-[var(--column-max)] pt-8 text-body text-ink-80">
+        Coming in phase 2: the fitting room — pick pieces across the rails,
+        put a fit together, and see it on me before I wear it out the door.
+      </p>
+    </section>
+  </section>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+// Sphere — the site's one signature moment (design.md §5).
+//
+// PLACEHOLDER: this renders a static circle carrying the sign-off line.
+// Interactive physics (draggable, pushable, gentle motion) lands in a
+// later build step. The component is intentionally self-contained so the
+// Source migration moves it as one piece (design.md §9).
+//
+// Reduced motion: static by default — no animation ships here until the
+// interactive version arrives WITH its prefers-reduced-motion static
+// equivalent (design.md §5, mandatory, no exceptions).
+---
+
+<div
+  class="sphere mx-auto flex aspect-square w-full max-w-[420px] items-center justify-center rounded-full bg-blue p-6 text-center"
+  role="img"
+  aria-label="A blue sphere with the words: Believe it until you become it"
+>
+  <p class="sign-off text-h2">Believe it until you become it</p>
+</div>
+
+<style>
+  .sphere {
+    box-shadow: var(--shadow-soft);
+  }
+  /* White on blue passes contrast (design.md §1); overrides .sign-off blue. */
+  .sphere .sign-off {
+    color: var(--white);
+  }
+</style>

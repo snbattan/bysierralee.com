@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Resume"
+  description="Sierra Lee — Engineering Manager of AEO and Analyze at Webflow. Scope, leadership, and measurable impact, inside a life that stays hers."
+>
+  <section class="mx-auto w-full max-w-[var(--column-max)] px-4 pt-10 pb-12">
+    <h1 class="font-display text-display leading-none text-black">the work version</h1>
+    <p class="pt-6 text-body text-ink-80">
+      I'm an engineering manager at Webflow, leading AEO and Analyze. I grow
+      teams, ship products people can measure, and keep work in its place —
+      a quarter of my life, done well.
+    </p>
+
+    <!-- Resume structure: calm single column, blue hairline rules.
+         Pink appears ONLY on the current role (design.md §4). -->
+    <hr class="mt-10 border-blue" />
+    <h2 class="pt-6 text-h2 font-semibold">Experience</h2>
+    <p class="pt-3 text-body text-ink-80">
+      {/* Pink marks the current role only (design.md §4) — as a highlight
+          sweep, since pink text on white fails contrast (design.md §1). */}
+      <span class="highlight highlight-pink font-semibold text-black">Webflow — Engineering Manager, AEO &amp; Analyze.</span>
+      Full role history lands here with the content pass.
+    </p>
+
+    <hr class="mt-10 border-blue" />
+    <h2 class="pt-6 text-h2 font-semibold">What I'm known for</h2>
+    <p class="pt-3 text-body text-ink-80">
+      Calm leadership, clear priorities, and teams that ship. Details to come.
+    </p>
+  </section>
+</BaseLayout>

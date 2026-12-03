@@ -1,0 +1,242 @@
+/* bysierralee.com — global styles
+   Design contract: design.md (repo root). Every token below comes from it.
+   Tailwind v4 (CSS-first config): tokens are defined once as CSS custom
+   properties in :root and mirrored into @theme so Tailwind utilities and
+   raw CSS never disagree (design.md §9). */
+
+/* League Spartan + Permanent Marker — self-hosted via the @fontsource
+   npm packages (both are Google Fonts; no CDN at runtime). */
+@import '@fontsource/league-spartan/400.css';
+@import '@fontsource/league-spartan/500.css';
+@import '@fontsource/league-spartan/600.css';
+@import '@fontsource/league-spartan/700.css';
+@import '@fontsource/permanent-marker/400.css';
+
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/* Fonts                                                               */
+/*                                                                     */
+/* TAN Nimbus: IN HAND — Sierra supplied the TTF Dec 3, 2026; the      */
+/* WOFF2 conversion lives at public/fonts/TAN-Nimbus.woff2. It is a    */
+/* binary, so it is added to GitHub outside the text snapshot push.    */
+/* Permanent Marker (sign-off font, replacing Holiday on the site by   */
+/* Sierra's call, Dec 3, 2026) loads via fontsource above.             */
+@font-face {
+  font-family: 'TAN Nimbus';
+  src: url('/fonts/TAN-Nimbus.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+:root {
+  /* Color — design.md §1 */
+  --blue: #1a66fb;
+  --pink: #f72585;
+  --black: #000000;
+  --white: #ffffff;
+
+  /* Dark base — design.md §1: dark-mode blacks that move into blue,
+     matching the leopard's coloring. No warm layer (Sierra, Dec 3). */
+  --night: #05070d;
+  --night-2: #0a1020;
+  --blue-deep: #0b2a6b;
+  --ink-80: rgba(255, 255, 255, 0.82);
+  --ink-60: rgba(255, 255, 255, 0.6);
+  --line: rgba(255, 255, 255, 0.14);
+  --blue-10: rgba(26, 102, 251, 0.1);
+  --blue-35: rgba(26, 102, 251, 0.35);
+  --pink-10: rgba(247, 37, 133, 0.1);
+
+  /* Type families — design.md §2 */
+  --font-display: 'TAN Nimbus', Georgia, serif;
+  --font-sans: 'League Spartan', system-ui, sans-serif;
+  --font-sign: 'Permanent Marker', 'League Spartan', sans-serif;
+
+  /* Type scale — design.md §2 */
+  --text-hero: clamp(3.5rem, 12vw, 9rem);
+  --text-display: clamp(2.5rem, 7vw, 5rem);
+  --text-h2: clamp(1.75rem, 4vw, 2.75rem);
+  --text-h3: 1.25rem;
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-button: 1rem;
+
+  /* Spacing — design.md §4 (8px base unit) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-9: 72px;
+  --space-10: 80px;
+  --space-11: 88px;
+  --space-12: 96px;
+
+  /* Layout — design.md §4 */
+  --content-max: 1440px;
+  --column-max: 680px;
+
+  /* Radius & shadow — design.md §4 */
+  --radius: 20px;
+  --radius-full: 9999px;
+  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.12);
+
+  /* Motion — design.md §5 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-enter: 600ms;
+  --duration-hover: 200ms;
+}
+
+/* Mirror the tokens into the Tailwind v4 theme so utilities
+   (bg-blue, font-display, rounded-card, …) use the same values. */
+@theme inline {
+  --color-blue: var(--blue);
+  --color-pink: var(--pink);
+  --color-black: var(--black);
+  --color-white: var(--white);
+  --color-ink-80: var(--ink-80);
+  --color-ink-60: var(--ink-60);
+  --color-line: var(--line);
+  --color-blue-10: var(--blue-10);
+  --color-pink-10: var(--pink-10);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-blue-deep: var(--blue-deep);
+  --color-blue-35: var(--blue-35);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-sign: var(--font-sign);
+
+  --text-hero: var(--text-hero);
+  --text-display: var(--text-display);
+  --text-h2: var(--text-h2);
+  --text-h3: var(--text-h3);
+  --text-body: var(--text-body);
+  --text-small: var(--text-small);
+  --text-button: var(--text-button);
+
+  --spacing-1: var(--space-1);
+  --spacing-2: var(--space-2);
+  --spacing-3: var(--space-3);
+  --spacing-4: var(--space-4);
+  --spacing-5: var(--space-5);
+  --spacing-6: var(--space-6);
+  --spacing-7: var(--space-7);
+  --spacing-8: var(--space-8);
+  --spacing-9: var(--space-9);
+  --spacing-10: var(--space-10);
+  --spacing-11: var(--space-11);
+  --spacing-12: var(--space-12);
+
+  --radius-card: var(--radius);
+  --radius-full: var(--radius-full);
+  --shadow-soft: var(--shadow-soft);
+}
+
+/* Base */
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--white);
+  background:
+    radial-gradient(120% 90% at 85% -10%, var(--blue-deep) 0%, transparent 55%),
+    var(--night);
+  background-attachment: fixed;
+}
+
+/* Dark surfaces — design.md §3 atmosphere: raised night-2 cards, and
+   the closet rail in matte black lit by the blue gradient above. */
+.surface-raised {
+  background: var(--night-2);
+}
+.rail-dark {
+  background: linear-gradient(180deg, var(--night-2), var(--black));
+}
+
+/* Sign-off — design.md §2/§6: Permanent Marker, once per page at most. */
+.sign-off {
+  font-family: var(--font-sign);
+  color: var(--blue);
+}
+
+/* Highlighter mark — design.md §3: a sweep behind one word or short
+   phrase, slightly rotated. One or two per page. */
+.highlight {
+  background-image: linear-gradient(var(--blue-35), var(--blue-35));
+  background-repeat: no-repeat;
+  background-size: 100% 55%;
+  background-position: 0 85%;
+  padding-inline: 0.08em;
+}
+.highlight-pink {
+  background-image: linear-gradient(var(--pink-10), var(--pink-10));
+}
+
+/* Skip link — visible on focus only */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  z-index: 50;
+  background: var(--black);
+  color: var(--white);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-full);
+  transition: top var(--duration-hover) ease;
+}
+.skip-link:focus-visible {
+  top: var(--space-2);
+}
+
+/* Micro-interactions — design.md §5 */
+.tile-lift {
+  transition:
+    transform var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease;
+}
+.tile-lift:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Reduced motion — design.md §5: mandatory, no exceptions.
+   Every animation ships with a calm static equivalent. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .tile-lift:hover {
+    transform: none;
+  }
+}
+
+/* Scene snapping — design.md §5: experiential pages are full-viewport
+   scenes that snap like scrolling through Reels. Utility pages opt out. */
+.snap-container {
+  scroll-snap-type: y mandatory;
+}
+.snap-scene {
+  scroll-snap-align: start;
+  min-height: 100svh;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snap-container {
+    scroll-snap-type: none;
+  }
+  .snap-scene {
+    min-height: auto;
+  }
+}

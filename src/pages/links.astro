@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Bento folder tiles (design.md §4/§6). Real links get filled in as
+// pages and posts go live.
+const tiles = [
+  { label: 'Instagram', note: '@bysierralee — the daily version', href: 'https://www.instagram.com/bysierralee' },
+  { label: 'The Closet', note: 'Full fits and the pieces behind them', href: '/closet' },
+  { label: 'My Story', note: 'Checking boxes → choosing the life', href: '/story' },
+  { label: 'Work With Me', note: 'Partnerships and collabs', href: '/resume' },
+];
+---
+
+<BaseLayout
+  title="Links"
+  description="Everything Sierra Lee, in one place — Instagram, the closet, my story, and how to work with me."
+>
+  <section class="mx-auto w-full max-w-[var(--content-max)] px-4 pt-10 pb-12">
+    <h1 class="font-display text-display leading-none text-black">everything, in one place</h1>
+    <p class="max-w-[var(--column-max)] pt-6 text-body text-ink-80">
+      Pick a folder. It's all me — just sorted.
+    </p>
+
+    <div class="grid gap-4 pt-10 sm:grid-cols-2">
+      {
+        tiles.map((tile) => (
+          <a
+            href={tile.href}
+            class="tile-lift block rounded-card bg-white p-6 shadow-soft no-underline"
+          >
+            <span class="font-display text-h2 text-blue">{tile.label}</span>
+            <span class="block pt-2 text-small text-ink-60">{tile.note}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -7,11 +7,11 @@ import Sphere from '../components/Sphere.astro';
   title="Sierra Lee"
   description="Lifting heavy & living intentionally. Fitness, mindset, and a life built on purpose — by Sierra Lee in San Diego."
 >
-  <section class="mx-auto w-full max-w-[var(--content-max)] px-4 pt-10 pb-12">
-    <!-- Editorial hero, three planes: photo, headline, pink CTA (design.md §4).
+  <section class="mx-auto w-full max-w-[var(--content-max)] px-[1rem] pt-10 pb-12 sm:px-4">
+    <!-- Editorial hero, three planes: photo, headline, cobalt CTA (design.md §4).
          Hero photo lands with the asset pass — full-frame, never cropped. -->
-    <h1 class="font-display text-hero leading-[0.95] text-black">
-      lifting heavy &amp;<br />living <span class="highlight-pink highlight">intentionally</span>.
+    <h1 class="font-display text-[clamp(2rem,10vw,9rem)] leading-[0.95] xl:text-hero text-white [overflow-wrap:anywhere]">
+      lifting heavy &amp;<br />living <span class="highlight">intentionally</span>.
     </h1>
     <p class="max-w-[var(--column-max)] pt-6 text-body text-ink-80">
       I'm Sierra. I train hard, think harder, and build my days on purpose —
@@ -21,13 +21,13 @@ import Sphere from '../components/Sphere.astro';
       <!-- Primary button: one per view (design.md §6). -->
       <a
         href="/closet"
-        class="rounded-full bg-pink px-6 py-3 text-button font-semibold text-white no-underline"
+        class="inline-flex min-h-[44px] items-center rounded-full bg-blue px-6 py-3 text-button font-semibold text-white no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         Open the closet
       </a>
       <a
         href="/story"
-        class="rounded-full border border-line bg-white px-6 py-3 text-button font-semibold text-black no-underline"
+        class="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white px-6 py-3 text-button font-semibold text-black no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         Read my story
       </a>

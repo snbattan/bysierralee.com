@@ -10,6 +10,8 @@ interface Props {
 const { title, description, ogImage = '/images/og-default.jpg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/story', label: 'Story' },
@@ -40,17 +42,17 @@ const nav = [
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="mx-auto flex w-full max-w-[var(--content-max)] items-center justify-between px-4 py-3">
-      <a href="/" class="font-display text-h3 text-blue no-underline">Sierra Lee</a>
+    <header class="mx-auto flex w-full max-w-[var(--content-max)] flex-col items-start gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <a href="/" class="inline-flex min-h-[44px] items-center font-display text-h3 text-white no-underline hover:underline decoration-blue decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Sierra Lee</a>
       <nav aria-label="Main">
-        <ul class="flex flex-wrap gap-4">
+        <ul class="flex flex-wrap gap-x-[1rem]">
           {
             nav.map((item) => (
               <li>
                 <a
                   href={item.href}
-                  aria-current={Astro.url.pathname === item.href ? 'page' : undefined}
-                  class="font-medium text-black no-underline hover:text-blue"
+                  aria-current={currentPath === item.href ? 'page' : undefined}
+                  class="inline-flex min-h-[44px] items-center font-medium text-white no-underline decoration-blue decoration-2 underline-offset-4 hover:underline aria-[current=page]:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   {item.label}
                 </a>

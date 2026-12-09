@@ -4,6 +4,20 @@ The design system for Sierra Lee's portfolio — built with Astro + Tailwind, ho
 
 Brand in one line: **lifting heavy & living intentionally.** Embody: strong, trustworthy, supportive. Highest self: sophisticated, fit, polished, clean, capable, kind, no-nonsense, confident.
 
+## Working prototype note (December 2026)
+
+The homepage on `main` is an experiment for design review, not the approved
+launch design. For this pass, use tactile editorial luxury as the starting
+point: quieter surfaces, assertive type, and one obvious path into the Closet.
+Pearl and black leopard can appear in original photography rather than defining
+the layout. Keep cobalt for the main action. The tonal closet-door study is
+temporary; the interactive sphere is not shown on this version. No new outfit
+imagery is implied or shipped.
+
+Review locally with `npm ci`, `npm run build`, and `npm run preview`. Choose the
+final look and confirm image and webfont rights before deploying to Webflow Cloud.
+This pass does not alter the hosting configuration.
+
 ---
 
 ## 1. Color tokens

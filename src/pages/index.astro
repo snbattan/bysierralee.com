@@ -1,45 +1,129 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Sphere from '../components/Sphere.astro';
 ---
 
 <BaseLayout
   title="Sierra Lee"
   description="Lifting heavy & living intentionally. Fitness, mindset, and a life built on purpose — by Sierra Lee in San Diego."
 >
-  <section class="mx-auto w-full max-w-[var(--content-max)] px-[1rem] pt-10 pb-12 sm:px-4">
-    <!-- Editorial hero, three planes: photo, headline, cobalt CTA (design.md §4).
-         Hero photo lands with the asset pass — full-frame, never cropped. -->
-    <h1 class="font-display text-[clamp(2rem,10vw,9rem)] leading-[0.95] xl:text-hero text-white [overflow-wrap:anywhere]">
-      lifting heavy &amp;<br />living <span class="highlight">intentionally</span>.
-    </h1>
-    <p class="max-w-[var(--column-max)] pt-6 text-body text-ink-80">
-      I'm Sierra. I train hard, think harder, and build my days on purpose —
-      then I share what actually works.
-    </p>
-    <div class="flex flex-wrap gap-3 pt-8">
-      <!-- Primary button: one per view (design.md §6). -->
-      <a
-        href="/closet"
-        class="inline-flex min-h-[44px] items-center rounded-full bg-blue px-6 py-3 text-button font-semibold text-white no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-      >
-        Open the closet
-      </a>
-      <a
-        href="/story"
-        class="inline-flex min-h-[44px] items-center rounded-full border border-line bg-white px-6 py-3 text-button font-semibold text-black no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-      >
-        Read my story
-      </a>
+  <section class="hero mx-auto w-full max-w-[var(--content-max)] px-4">
+    <div class="intro">
+      <p class="eyebrow">Sierra Lee <span aria-hidden="true"></span> San Diego, CA</p>
+      <h1 class="headline font-display text-white">
+        <span>lifting heavy</span>
+        <span>&amp; living</span>
+        <span>intentionally.</span>
+      </h1>
+      <p class="max-w-[36ch] pt-6 text-body text-ink-80">
+        I'm Sierra. I train hard, think harder, and build my days on purpose —
+        then I share what actually works.
+      </p>
+      <div class="flex flex-wrap items-center gap-x-[1.5rem] gap-y-[0.75rem] pt-8">
+        <a
+          href="/closet"
+          class="inline-flex min-h-[44px] items-center rounded-full bg-blue px-[1.5rem] py-[0.75rem] text-button font-semibold text-white no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          Open the closet
+        </a>
+        <a
+          href="/story"
+          class="inline-flex min-h-[44px] items-center text-button font-medium text-white underline underline-offset-4 decoration-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+          Read my story
+        </a>
+      </div>
+    </div>
+
+    <!-- Tactile study for review. This is not outfit imagery or a second control. -->
+    <div class="closet-study" aria-hidden="true">
+      <div class="closet-inset"></div>
+      <p class="closet-stamp font-display">the closet</p>
+      <span class="closet-pull"></span>
     </div>
   </section>
-
-  <section class="mx-auto w-full max-w-[var(--content-max)] px-4 py-10" aria-label="Believe it until you become it">
-    <!-- ============================================================
-         SPHERE SLOT — the site's one signature moment (design.md §5).
-         The interactive sphere component mounts here. It currently
-         renders a static placeholder; physics lands later.
-         ============================================================ -->
-    <Sphere />
-  </section>
 </BaseLayout>
+
+<style>
+  .hero {
+    display: grid;
+    align-items: center;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    padding-block: clamp(2.25rem, 7vw, 6.5rem);
+  }
+  .intro {
+    min-width: 0;
+  }
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 1.2rem;
+    color: var(--ink-80);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .eyebrow span {
+    width: 1.2rem;
+    height: 1px;
+    background: currentColor;
+  }
+  .headline {
+    font-size: clamp(2rem, 10vw, 5.25rem);
+    line-height: 1.06;
+    overflow-wrap: anywhere;
+  }
+  .headline span {
+    display: block;
+  }
+  .closet-study {
+    position: relative;
+    display: grid;
+    min-height: clamp(15rem, 48vw, 24rem);
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid #35373e;
+    border-radius: 0.4rem;
+    background:
+      radial-gradient(ellipse at 12% -20%, #41434a, transparent 65%),
+      linear-gradient(135deg, #25262b, #141519 70%, #1a1b21);
+    box-shadow: 0 1.7rem 4rem #0005, inset 0 1px 0 #ffffff14;
+  }
+  .closet-inset {
+    position: absolute;
+    inset: 6%;
+    border: 1px solid #cdd4ec20;
+    border-radius: 0.2rem;
+    box-shadow: 0 1px 0 #0008, inset 0 1px 0 #0008;
+  }
+  .closet-stamp {
+    padding-inline: 12% 26%;
+    font-size: clamp(1.7rem, 6vw, 3.5rem);
+    line-height: 1;
+    color: #c1c4ce;
+    text-shadow: 0 2px 2px #0009, 0 -1px 0 #fffa;
+  }
+  .closet-pull {
+    position: absolute;
+    right: 13%;
+    width: 0.55rem;
+    height: clamp(2rem, 5vw, 3.7rem);
+    border-radius: 99px;
+    background: var(--blue);
+    box-shadow: inset 1px 0 1px #fffa, 2px 4px 8px #0008;
+  }
+  @media (min-width: 58rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+    }
+    .headline {
+      font-size: clamp(2.5rem, 5.6vw, 5.25rem);
+    }
+    .closet-study {
+      min-height: clamp(22rem, 34vw, 32rem);
+    }
+  }
+</style>

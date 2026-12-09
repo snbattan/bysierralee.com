@@ -5,9 +5,10 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  printable?: boolean;
 }
 
-const { title, description, ogImage = '/images/og-default.jpg' } = Astro.props;
+const { title, description, ogImage = '/images/og-default.jpg', printable = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -39,7 +40,7 @@ const nav = [
 
     <slot name="head" />
   </head>
-  <body>
+  <body class:list={{ "print-resume": printable }}>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="mx-auto flex w-full max-w-[var(--content-max)] flex-col items-start gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
@@ -74,9 +75,9 @@ const nav = [
         <p class="sign-off text-h2">Believe it until you become it.</p>
         <nav aria-label="Legal">
           <ul class="flex gap-4 text-small text-ink-60">
-            <li><a href="/privacy" class="hover:text-blue">Privacy</a></li>
-            <li><a href="/terms" class="hover:text-blue">Terms</a></li>
-            <li><a href="/cookies" class="hover:text-blue">Cookies</a></li>
+            <li><a href="/privacy" class="hover:text-white hover:underline focus-visible:text-white">Privacy</a></li>
+            <li><a href="/terms" class="hover:text-white hover:underline focus-visible:text-white">Terms</a></li>
+            <li><a href="/cookies" class="hover:text-white hover:underline focus-visible:text-white">Cookies</a></li>
           </ul>
         </nav>
       </div>

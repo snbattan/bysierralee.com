@@ -240,3 +240,30 @@ body {
     min-height: auto;
   }
 }
+
+/* Print the résumé as a document, even if background graphics are disabled. */
+@media print {
+  .print-resume {
+    --ink-80: #242424;
+    --blue: #4b4b4b;
+    color: #000;
+    background: #fff;
+  }
+
+  .print-resume > :is(header, footer, .skip-link) {
+    display: none;
+  }
+
+  .print-resume main > section {
+    max-width: none;
+    padding: 0;
+  }
+
+  .print-resume .highlight {
+    background: none;
+  }
+
+  .print-resume h2 {
+    break-after: avoid;
+  }
+}

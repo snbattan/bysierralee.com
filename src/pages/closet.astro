@@ -16,7 +16,7 @@ const categories = ['Gym', 'Work', 'Date Night', 'Leisure'] as const;
   description="Sierra Lee's closet — full fits, the pieces behind them, sorted by Gym, Work, Date Night, and Leisure."
 >
   <section class="mx-auto w-full max-w-[var(--content-max)] px-4 pt-10 pb-12">
-    <h1 class="font-display text-display leading-none text-black">the closet</h1>
+    <h1 class="font-display text-display leading-none break-words">the closet</h1>
     <p class="max-w-[var(--column-max)] pt-6 text-body text-ink-80">
       Everything I actually wear, on rails. Scroll to fill them, tap a piece
       to flip through it, and see the full fits they build.
@@ -38,7 +38,7 @@ const categories = ['Gym', 'Work', 'Date Night', 'Leisure'] as const;
             ) : (
               <ul class="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3">
                 {rail.map((piece) => (
-                  <li class="rounded-card bg-white p-5 shadow-soft">
+                  <li class="rounded-card surface-raised border border-line p-5 shadow-soft">
                     <p class="text-h3 font-semibold">{piece.data.name}</p>
                     <p class="pt-1 text-small text-ink-60">
                       {piece.data.brand} · {piece.data.type}
@@ -61,7 +61,7 @@ const categories = ['Gym', 'Work', 'Date Night', 'Leisure'] as const;
         ) : (
           <ul class="grid gap-4 pt-6 sm:grid-cols-2">
             {fits.map((fit) => (
-              <li class="rounded-card bg-white p-5 shadow-soft">
+              <li class="rounded-card surface-raised border border-line p-5 shadow-soft">
                 <p class="text-h3 font-semibold">{fit.data.name}</p>
                 <p class="pt-1 text-small text-ink-60">{fit.data.pieces.join(' · ')}</p>
               </li>

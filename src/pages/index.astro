@@ -14,7 +14,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </filter>
       <rect width="100%" height="100%" filter="url(#cobalt-paper-grain)" />
     </svg>
-    <h1 id="hero-name" class="cobalt-hero__name">Sierra Lee</h1>
+    <h1 id="hero-name" class="cobalt-hero__name">{'@bysierralee'}</h1>
   </section>
 </BaseLayout>
 
@@ -31,8 +31,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin: clamp(0.75rem, 2.5vw, 2.5rem) auto;
     border-radius: 0.55rem;
     background:
-      radial-gradient(ellipse at 91% 10%, #5268b365 0%, #314ea92a 41%, transparent 69%),
-      linear-gradient(118deg, #101938 0%, #1e3274 56%, #304887 100%);
+      radial-gradient(ellipse at 91% 10%, #557ede73 0%, #3260c72f 41%, transparent 69%),
+      linear-gradient(118deg, #142851 0%, #234492 56%, #3458a5 100%);
   }
   .cobalt-hero__grain {
     position: absolute;
@@ -45,21 +45,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .cobalt-hero__name {
     position: relative;
     margin: 0;
-    padding-inline-start: 0.12em;
-    color: #233b80;
-    font-family: "League Spartan", "Avenir Next", system-ui, sans-serif;
+    padding-inline-start: 0.035em;
+    color: #2c50a2;
+    font-family: var(--font-display);
     font-size: clamp(1.45rem, 5.1vw, 4.35rem);
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    font-weight: 400;
+    letter-spacing: 0.035em;
     line-height: 1.2;
-    text-transform: uppercase;
     white-space: nowrap;
     text-shadow:
-      .012em -.016em .012em #8b9ad1bb,
-      .027em -.033em .038em #849be274,
-      -.012em .018em .015em #0a142f,
-      -.035em .043em .045em #080e24c0,
-      -.058em .066em .085em #0b132b9c;
+      .012em -.016em .012em #9cb4ecbb,
+      .027em -.033em .038em #8fabed74,
+      -.012em .018em .015em #0c1d46,
+      -.035em .043em .045em #0a173bc0,
+      -.058em .066em .085em #0e1a3d9c;
   }
   @media (forced-colors: active) {
     .cobalt-hero { border: 1px solid CanvasText; }

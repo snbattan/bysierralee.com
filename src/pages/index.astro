@@ -6,74 +6,64 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   title="Sierra Lee"
   description="Lifting heavy & living intentionally. Fitness, mindset, and a life built on purpose, by Sierra Lee in San Diego."
 >
-  <section class="editorial-hero mx-auto w-full max-w-[var(--content-max)] px-4">
-    <div class="intro">
-      <p class="eyebrow">San Diego, CA</p>
-      <h1 class="headline font-display">
-        <span>lifting heavy</span>
-        <span>&amp; living</span>
-        <span>intentionally.</span>
-      </h1>
-      <p class="dek">I’m Sierra. I share what helps me get stronger and build a life I actually want to show up for.</p>
-      <a class="editorial-action" href="/about">About me <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h9m-4-4 4 4-4 4" /></svg></a>
-    </div>
-    <div class="impression" aria-hidden="true">
-      <span class="font-display">Sierra<br />Lee</span>
-    </div>
+  <section class="cobalt-hero" aria-labelledby="hero-name">
+    <svg class="cobalt-hero__grain" aria-hidden="true" focusable="false" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="cobalt-paper-grain" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".79 .34" numOctaves="3" seed="23" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#cobalt-paper-grain)" />
+    </svg>
+    <h1 id="hero-name" class="cobalt-hero__name">Sierra Lee</h1>
   </section>
 </BaseLayout>
 
 <style>
-  .editorial-hero {
+  .cobalt-hero {
     position: relative;
-    display: grid;
-    align-items: center;
-    gap: clamp(1.25rem, 5vw, 4.5rem);
     isolation: isolate;
-    padding-block: clamp(1.75rem, 7vw, 6rem) clamp(1.5rem, 5vw, 4rem);
-  }
-  .intro { min-width: 0; }
-  .eyebrow {
-    margin-bottom: 0.85rem;
-    color: var(--ink-80);
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-  }
-  .headline {
-    margin: 0;
-    font-size: clamp(2rem, 9.8vw, 5.35rem);
-    line-height: 1.05;
-    overflow-wrap: anywhere;
-  }
-  .headline span { display: block; }
-  .dek {
-    max-width: 38ch;
-    margin-block: 1.2rem 0.45rem;
-    color: var(--ink-80);
-  }
-  .impression {
-    --impression-surface: #18181b;
     display: grid;
-    min-width: 0;
-    min-height: clamp(11rem, 40vw, 19rem);
     align-items: center;
-    justify-items: start;
-    background: radial-gradient(ellipse 49% 49% at 50% 50%, #232327 0%, var(--impression-surface) 50%, transparent 100%);
+    justify-items: center;
+    overflow: hidden;
+    width: min(calc(100% - clamp(1.5rem, 6vw, 6rem)), 80rem);
+    min-block-size: clamp(14rem, 43vw, 35rem);
+    margin: clamp(0.75rem, 2.5vw, 2.5rem) auto;
+    border-radius: 0.55rem;
+    background:
+      radial-gradient(ellipse at 91% 10%, #5268b365 0%, #314ea92a 41%, transparent 69%),
+      linear-gradient(118deg, #101938 0%, #1e3274 56%, #304887 100%);
+  }
+  .cobalt-hero__grain {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    mix-blend-mode: soft-light;
+    opacity: .27;
     pointer-events: none;
   }
-  .impression span {
-    color: #202024;
-    padding: 0.09em 0.08em 0.12em;
-    font-size: clamp(4.1rem, 18vw, 11.6rem);
-    letter-spacing: -0.06em;
-    line-height: 0.92;
-    text-shadow: -1px -1px 0 #8c8c953e, 1px 2px 0 #08080a, 3px 7px 11px #000a;
+  .cobalt-hero__name {
+    position: relative;
+    margin: 0;
+    padding-inline-start: 0.12em;
+    color: #233b80;
+    font-family: "League Spartan", "Avenir Next", system-ui, sans-serif;
+    font-size: clamp(1.45rem, 5.1vw, 4.35rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow:
+      .012em -.016em .012em #8b9ad1bb,
+      .027em -.033em .038em #849be274,
+      -.012em .018em .015em #0a142f,
+      -.035em .043em .045em #080e24c0,
+      -.058em .066em .085em #0b132b9c;
   }
-  @media (min-width: 54rem) {
-    .editorial-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
-    .headline { font-size: clamp(2.75rem, 5.6vw, 5.35rem); }
-    .impression { min-height: clamp(18rem, 35vw, 30rem); justify-items: center; }
-    .impression span { font-size: clamp(5.25rem, 9.5vw, 9rem); }
+  @media (forced-colors: active) {
+    .cobalt-hero { border: 1px solid CanvasText; }
+    .cobalt-hero__grain { display: none; }
+    .cobalt-hero__name { color: CanvasText; text-shadow: none; }
   }
 </style>

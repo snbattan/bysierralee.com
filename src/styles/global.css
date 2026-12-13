@@ -40,8 +40,9 @@
 
   /* Dark base — design.md §1: dark-mode blacks that move into blue,
      matching the leopard's coloring. No warm layer (Sierra, Dec 3). */
-  --night: #05070d;
-  --night-2: #0a1020;
+  --night: #111113;
+  --night-2: #19191d;
+  --accent-readable: #8aaaff;
   --blue-deep: #0b2a6b;
   --ink-80: rgba(255, 255, 255, 0.82);
   --ink-60: rgba(255, 255, 255, 0.6);
@@ -146,11 +147,26 @@ body {
   font-size: var(--text-body);
   line-height: 1.6;
   color: var(--white);
-  background:
-    radial-gradient(120% 90% at 85% -10%, var(--blue-deep) 0%, transparent 55%),
-    var(--night);
-  background-attachment: fixed;
+  background: var(--night);
 }
+
+
+.document-column {
+  width: min(100%, var(--column-max));
+  margin-inline: auto;
+  padding: clamp(1.6rem, 5vw, 3.15rem) clamp(1rem, 8.2vw, 2rem) clamp(1.7rem, 5vw, 3.3rem);
+}
+.editorial-action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent-readable);
+  font-weight: 600;
+  text-underline-offset: 0.24em;
+}
+.editorial-action:hover { text-decoration: underline; }
+.editorial-action:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
 
 /* Dark surfaces — design.md §3 atmosphere: raised night-2 cards, and
    the closet rail in matte black lit by the blue gradient above. */
@@ -164,7 +180,7 @@ body {
 /* Sign-off — design.md §2/§6: Permanent Marker, once per page at most. */
 .sign-off {
   font-family: var(--font-sign);
-  color: var(--blue);
+  color: var(--ink-80);
 }
 
 /* Highlighter mark — design.md §3: a sweep behind one word or short

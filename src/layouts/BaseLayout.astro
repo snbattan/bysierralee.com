@@ -1,25 +1,19 @@
 ---
 import '../styles/global.css';
+import { portfolioPages } from '../lib/navigation';
 
 interface Props {
   title: string;
   description: string;
   ogImage?: string;
   printable?: boolean;
+  noindex?: boolean;
 }
 
-const { title, description, ogImage = '/images/og-default.jpg', printable = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
-
+const { title, description, ogImage = '/images/og-default.jpg', printable = false, noindex = false } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(currentPath, Astro.site);
 
-const nav = [
-  { href: '/', label: 'Home' },
-  { href: '/story', label: 'Story' },
-  { href: '/links', label: 'Links' },
-  { href: '/resume', label: 'Resume' },
-  { href: '/closet', label: 'Closet' },
-];
 ---
 
 <!doctype html>
@@ -27,9 +21,9 @@ const nav = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} — Sierra Lee</title>
+    <title>{title === "Sierra Lee" ? title : `${title} — Sierra Lee`}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
@@ -48,7 +42,7 @@ const nav = [
       <nav aria-label="Main">
         <ul class="flex flex-wrap gap-x-[1rem]">
           {
-            nav.map((item) => (
+            portfolioPages.map((item) => (
               <li>
                 <a
                   href={item.href}
@@ -64,7 +58,7 @@ const nav = [
       </nav>
     </header>
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
@@ -73,13 +67,6 @@ const nav = [
       <div class="flex flex-wrap items-end justify-between gap-4 pt-6">
         <!-- Sign-off block: design.md §6 — Permanent Marker, once per page max. -->
         <p class="sign-off text-h2">Believe it until you become it.</p>
-        <nav aria-label="Legal">
-          <ul class="flex gap-4 text-small text-ink-60">
-            <li><a href="/privacy" class="hover:text-white hover:underline focus-visible:text-white">Privacy</a></li>
-            <li><a href="/terms" class="hover:text-white hover:underline focus-visible:text-white">Terms</a></li>
-            <li><a href="/cookies" class="hover:text-white hover:underline focus-visible:text-white">Cookies</a></li>
-          </ul>
-        </nav>
       </div>
       <p class="pt-4 text-small text-ink-60">© {new Date().getFullYear()} Sierra Lee. San Diego, CA.</p>
     </footer>

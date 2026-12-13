@@ -8,9 +8,10 @@ interface Props {
   ogImage?: string;
   printable?: boolean;
   noindex?: boolean;
+  hideHeader?: boolean;
 }
 
-const { title, description, ogImage = '/images/og-default.jpg', printable = false, noindex = false } = Astro.props;
+const { title, description, ogImage = '/images/og-default.jpg', printable = false, noindex = false, hideHeader = false } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = new URL(currentPath, Astro.site);
 
@@ -37,7 +38,7 @@ const canonical = new URL(currentPath, Astro.site);
   <body class:list={{ "print-resume": printable }}>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="mx-auto flex w-full max-w-[var(--content-max)] flex-col items-start gap-0 px-4 py-[0.55rem] sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
+    {!hideHeader && <header class="mx-auto flex w-full max-w-[var(--content-max)] flex-col items-start gap-0 px-4 py-[0.55rem] sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
       <a href="/" class="inline-flex min-h-[44px] items-center font-display text-h3 text-white no-underline hover:underline decoration-blue decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Sierra Lee</a>
       <nav aria-label="Main">
         <ul class="flex flex-wrap gap-x-[0.85rem]">
@@ -56,7 +57,7 @@ const canonical = new URL(currentPath, Astro.site);
           }
         </ul>
       </nav>
-    </header>
+    </header>}
 
     <main id="main" tabindex="-1">
       <slot />

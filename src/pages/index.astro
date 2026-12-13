@@ -18,28 +18,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         I'm Sierra. I train hard, think harder, and build my days on purpose —
         then I share what actually works.
       </p>
-      <div class="flex flex-wrap items-center gap-x-[1.5rem] gap-y-[0.75rem] pt-8">
-        <a
-          href="/closet"
-          class="inline-flex min-h-[44px] items-center rounded-full bg-blue px-[1.5rem] py-[0.75rem] text-button font-semibold text-white no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          Open the closet
-        </a>
-        <a
-          href="/story"
-          class="inline-flex min-h-[44px] items-center text-button font-medium text-white underline underline-offset-4 decoration-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-        >
-          Read my story
+      <div class="pt-8">
+        <a href="/about" class="hero-action inline-flex min-h-[44px] items-center rounded-full px-6 py-3 text-button font-semibold text-white no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+          Get to know me
         </a>
       </div>
     </div>
 
-    <!-- Tactile study for review. This is not outfit imagery or a second control. -->
-    <div class="closet-study" aria-hidden="true">
-      <div class="closet-inset"></div>
-      <p class="closet-stamp font-display">the closet</p>
-      <span class="closet-pull"></span>
-    </div>
+    <!-- Temporary editorial letterpress study; use an approved portrait in the final pass. -->
+    <div class="editorial-study" aria-hidden="true"><span>SL</span></div>
   </section>
 </BaseLayout>
 
@@ -78,42 +65,32 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .headline span {
     display: block;
   }
-  .closet-study {
+  .hero-action {
+    background-color: #1551cf;
+  }
+  .editorial-study {
     position: relative;
     display: grid;
-    min-height: clamp(15rem, 48vw, 24rem);
-    align-items: center;
-    isolation: isolate;
+    min-height: clamp(12rem, 40vw, 24rem);
+    place-items: center;
     overflow: hidden;
-    border: 1px solid #35373e;
+    border: 1px solid #3c414c;
     border-radius: 0.4rem;
-    background:
-      radial-gradient(ellipse at 12% -20%, #41434a, transparent 65%),
-      linear-gradient(135deg, #25262b, #141519 70%, #1a1b21);
-    box-shadow: 0 1.7rem 4rem #0005, inset 0 1px 0 #ffffff14;
+    background: radial-gradient(ellipse at 20% 0%, #343841, transparent 65%), #15171c;
+    box-shadow: 0 1.25rem 3rem #0006, inset 0 1px 0 #ffffff14;
   }
-  .closet-inset {
+  .editorial-study::before {
     position: absolute;
-    inset: 6%;
-    border: 1px solid #cdd4ec20;
-    border-radius: 0.2rem;
-    box-shadow: 0 1px 0 #0008, inset 0 1px 0 #0008;
+    inset: 7%;
+    border: 1px solid #cdd4ec28;
+    content: '';
   }
-  .closet-stamp {
-    padding-inline: 12% 26%;
-    font-size: clamp(1.7rem, 6vw, 3.5rem);
+  .editorial-study span {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 22vw, 12rem);
     line-height: 1;
-    color: #c1c4ce;
-    text-shadow: 0 2px 2px #0009, 0 -1px 0 #fffa;
-  }
-  .closet-pull {
-    position: absolute;
-    right: 13%;
-    width: 0.55rem;
-    height: clamp(2rem, 5vw, 3.7rem);
-    border-radius: 99px;
-    background: var(--blue);
-    box-shadow: inset 1px 0 1px #fffa, 2px 4px 8px #0008;
+    color: #a5acbb;
+    text-shadow: 0 3px 4px #000b, 0 -1px 0 #fffc;
   }
   @media (min-width: 58rem) {
     .hero {
@@ -122,7 +99,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .headline {
       font-size: clamp(2.5rem, 5.6vw, 5.25rem);
     }
-    .closet-study {
+    .editorial-study {
       min-height: clamp(22rem, 34vw, 32rem);
     }
   }

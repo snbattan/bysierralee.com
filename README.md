@@ -1,8 +1,7 @@
 # bysierralee.com
 
 Sierra Lee's portfolio — lifting heavy & living intentionally, at website
-scale. Home, Story, Links, Resume, and the Closet (rail, full fits, and
-the phase-2 fitting room).
+scale. The launch prototype has four pages: Home, About, Links, and Résumé.
 
 ## Design contract
 
@@ -29,6 +28,7 @@ npm install
 npm run dev      # local dev server
 npm run build    # production build to dist/
 npm run preview  # preview the production build
+npm run check:mvp # build and check the launch routes, navigation, and sitemap
 ```
 
 ## Webflow Cloud constraints (do not break these)
@@ -50,8 +50,8 @@ src/
   styles/global.css     all design.md tokens (CSS vars + Tailwind theme)
   layouts/BaseLayout.astro
   components/Sphere.astro   the signature moment (static placeholder for now)
-  pages/                index, story, links, resume, closet,
-                        privacy, terms, cookies, 404
+  pages/                Home, About, Links, Résumé, 404, and sitemap
+  prototypes/           Deferred Closet and draft legal pages (not routable)
   content/              closet collections: pieces/ and fits/
   content.config.ts     collection schemas (Astro 5)
 public/
@@ -63,7 +63,7 @@ webflow.json            Webflow Cloud manifest
 
 ## Status
 
-Scaffold. Pages are stubs with real headings and intent copy; the
-interactive sphere, closet photography, and full legal text land in
-later build steps. Closet inventory grows piece by piece from
-cataloguing sessions.
+Working four-page prototype. The hero photo, share image, final copy, font
+rights, and any applicable legal copy need review before deployment. The
+Closet and legal drafts remain in source, outside the generated routes.
+The primary navigation and sitemap use the same four-page allowlist.

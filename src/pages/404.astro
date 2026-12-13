@@ -14,19 +14,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <p class="pt-6 text-body text-ink-80">
       That page isn’t here. You can start over from Home or find me in Links.
     </p>
-    <div class="flex flex-wrap justify-center gap-3 pt-8">
-      <a
-        href="/"
-        class="rounded-full bg-white px-6 py-3 text-button font-semibold text-black no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-      >
-        Back home
-      </a>
-      <a
-        href="/links"
-        class="rounded-full border border-line bg-white px-6 py-3 text-button font-semibold text-black no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-      >
-        Browse links
-      </a>
+    <div class="flex flex-wrap justify-center gap-x-5 pt-4">
+      <a href="/" class="editorial-action">Back home <span aria-hidden="true">→</span></a>
+      <a href="/links" class="editorial-action">Browse links <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </BaseLayout>

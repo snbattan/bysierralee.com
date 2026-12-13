@@ -4,103 +4,76 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="Sierra Lee"
-  description="Lifting heavy & living intentionally. Fitness, mindset, and a life built on purpose — by Sierra Lee in San Diego."
+  description="Lifting heavy & living intentionally. Fitness, mindset, and a life built on purpose, by Sierra Lee in San Diego."
 >
-  <section class="hero mx-auto w-full max-w-[var(--content-max)] px-4">
+  <section class="editorial-hero mx-auto w-full max-w-[var(--content-max)] px-4">
     <div class="intro">
-      <p class="eyebrow">Sierra Lee <span aria-hidden="true"></span> San Diego, CA</p>
-      <h1 class="headline font-display text-white">
+      <p class="eyebrow">San Diego, CA</p>
+      <h1 class="headline font-display">
         <span>lifting heavy</span>
         <span>&amp; living</span>
         <span>intentionally.</span>
       </h1>
-      <p class="max-w-[36ch] pt-6 text-body text-ink-80">
-        I'm Sierra. I train hard, think harder, and build my days on purpose —
-        then I share what actually works.
-      </p>
-      <div class="pt-8">
-        <a href="/about" class="hero-action inline-flex min-h-[44px] items-center rounded-full px-6 py-3 text-button font-semibold text-white no-underline hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-          Get to know me
-        </a>
-      </div>
+      <p class="dek">I’m Sierra. I share what helps me get stronger and build a life I actually want to show up for.</p>
+      <a class="editorial-action" href="/about">About me <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h9m-4-4 4 4-4 4" /></svg></a>
     </div>
-
-    <!-- Temporary editorial letterpress study; use an approved portrait in the final pass. -->
-    <div class="editorial-study" aria-hidden="true"><span>SL</span></div>
+    <div class="impression" aria-hidden="true">
+      <span class="font-display">Sierra<br />Lee</span>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .hero {
-    display: grid;
-    align-items: center;
-    gap: clamp(2.5rem, 6vw, 5.5rem);
-    padding-block: clamp(2.25rem, 7vw, 6.5rem);
-  }
-  .intro {
-    min-width: 0;
-  }
-  .eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 1.2rem;
-    color: var(--ink-80);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .eyebrow span {
-    width: 1.2rem;
-    height: 1px;
-    background: currentColor;
-  }
-  .headline {
-    font-size: clamp(2rem, 10vw, 5.25rem);
-    line-height: 1.06;
-    overflow-wrap: anywhere;
-  }
-  .headline span {
-    display: block;
-  }
-  .hero-action {
-    background-color: #1551cf;
-  }
-  .editorial-study {
+  .editorial-hero {
     position: relative;
     display: grid;
-    min-height: clamp(12rem, 40vw, 24rem);
-    place-items: center;
-    overflow: hidden;
-    border: 1px solid #3c414c;
-    border-radius: 0.4rem;
-    background: radial-gradient(ellipse at 20% 0%, #343841, transparent 65%), #15171c;
-    box-shadow: 0 1.25rem 3rem #0006, inset 0 1px 0 #ffffff14;
+    align-items: center;
+    gap: clamp(1.25rem, 5vw, 4.5rem);
+    isolation: isolate;
+    padding-block: clamp(1.75rem, 7vw, 6rem) clamp(1.5rem, 5vw, 4rem);
   }
-  .editorial-study::before {
-    position: absolute;
-    inset: 7%;
-    border: 1px solid #cdd4ec28;
-    content: '';
+  .intro { min-width: 0; }
+  .eyebrow {
+    margin-bottom: 0.85rem;
+    color: var(--ink-80);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
   }
-  .editorial-study span {
-    font-family: var(--font-display);
-    font-size: clamp(5rem, 22vw, 12rem);
-    line-height: 1;
-    color: #a5acbb;
-    text-shadow: 0 3px 4px #000b, 0 -1px 0 #fffc;
+  .headline {
+    margin: 0;
+    font-size: clamp(2rem, 9.8vw, 5.35rem);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
   }
-  @media (min-width: 58rem) {
-    .hero {
-      grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
-    }
-    .headline {
-      font-size: clamp(2.5rem, 5.6vw, 5.25rem);
-    }
-    .editorial-study {
-      min-height: clamp(22rem, 34vw, 32rem);
-    }
+  .headline span { display: block; }
+  .dek {
+    max-width: 38ch;
+    margin-block: 1.2rem 0.45rem;
+    color: var(--ink-80);
+  }
+  .impression {
+    --impression-surface: #18181b;
+    display: grid;
+    min-width: 0;
+    min-height: clamp(11rem, 40vw, 19rem);
+    align-items: center;
+    justify-items: start;
+    background: radial-gradient(ellipse 49% 49% at 50% 50%, #232327 0%, var(--impression-surface) 50%, transparent 100%);
+    pointer-events: none;
+  }
+  .impression span {
+    color: #202024;
+    padding: 0.09em 0.08em 0.12em;
+    font-size: clamp(4.1rem, 18vw, 11.6rem);
+    letter-spacing: -0.06em;
+    line-height: 0.92;
+    text-shadow: -1px -1px 0 #8c8c953e, 1px 2px 0 #08080a, 3px 7px 11px #000a;
+  }
+  @media (min-width: 54rem) {
+    .editorial-hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+    .headline { font-size: clamp(2.75rem, 5.6vw, 5.35rem); }
+    .impression { min-height: clamp(18rem, 35vw, 30rem); justify-items: center; }
+    .impression span { font-size: clamp(5.25rem, 9.5vw, 9rem); }
   }
 </style>

@@ -1,32 +1,73 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const experience = [
+  {
+    company: 'Webflow',
+    entries: [
+      { title: 'Engineering Manager', date: 'Current', detail: '' },
+      { title: 'Senior Software Engineer', date: 'Joined 2025', detail: 'Sign-up, login, and onboarding.' },
+    ],
+  },
+  {
+    company: 'Disney',
+    entries: [{ title: 'Senior Software Engineer', date: '2022–2024', detail: 'Commerce for Hulu, Disney+, and ESPN.' }],
+  },
+  {
+    company: 'Nike',
+    entries: [{ title: 'Senior Software Engineer', date: '2018–2021', detail: '' }],
+  },
+];
 ---
 
-<BaseLayout
-  title="Résumé"
-  printable
-  description="Sierra Lee, Engineering Manager at Webflow."
->
-  <section class="mx-auto w-full max-w-[var(--column-max)] px-4 pt-10 pb-12">
-    <h1 class="font-display text-display leading-none break-words">the work version</h1>
-    <p class="pt-6 text-body text-ink-80">
-      I'm an engineering manager at Webflow. I help teams set clear priorities,
-      ship useful products, and measure what changes for the people using them.
-    </p>
+<BaseLayout title="Résumé" printable description="Sierra Lee’s experience at Webflow, Disney, and Nike, and education at the University of Oregon.">
+  <section class="document-column">
+    <h1 class="font-display text-display leading-none break-words">Résumé</h1>
+    <p class="summary">Engineering management and software development</p>
 
-    <!-- Resume structure: calm single column, blue hairline rules.
-         Pink appears ONLY on the current role (design.md §4). -->
-    <hr class="mt-10 border-blue" />
-    <h2 class="pt-6 text-h2 font-semibold">Experience</h2>
-    <p class="pt-3 text-body text-ink-80">
-      <!-- Pink is a highlight, not the text color. -->
-      <span class="highlight highlight-pink font-semibold">Webflow · Engineering Manager</span>
-    </p>
+    <h2 class="section-label">Experience</h2>
+    <ul class="experience">
+      {experience.map(({ company, entries }) => (
+        <li>
+          <h3>{company}</h3>
+          <ul>
+            {entries.map(({ title, date, detail }) => (
+              <li class="role">
+                <div class="role-top"><span>{title}</span><span class="date">{date}</span></div>
+                {detail && <p>{detail}</p>}
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ul>
 
-    <hr class="mt-10 border-blue" />
-    <h2 class="pt-6 text-h2 font-semibold">What I'm known for</h2>
-    <p class="pt-3 text-body text-ink-80">
-      Calm leadership, clear priorities, and teams that ship.
-    </p>
+    <h2 class="section-label">Education</h2>
+    <div class="education">
+      <h3>University of Oregon</h3>
+      <p>Computer and Information Science and Applied Mathematics</p>
+      <p>Robert D. Clark Honors College</p>
+    </div>
   </section>
 </BaseLayout>
+
+<style>
+  .summary { margin-top: .6rem; color: var(--ink-80); }
+  .section-label {
+    margin-block: 1.6rem 0.35rem;
+    color: var(--ink-80);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+  }
+  .experience > li, .education {
+    border-top: 1px solid var(--line);
+    padding-block: .55rem;
+  }
+  h3 { font-weight: 600; }
+  .role + .role { margin-top: .45rem; }
+  .role-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 .6rem; }
+  .date, .role p, .education p { color: var(--ink-80); font-size: .92rem; }
+  @media print { .experience > li, .education { break-inside: avoid; } }
+</style>

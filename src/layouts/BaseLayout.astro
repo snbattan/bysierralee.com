@@ -37,10 +37,10 @@ const canonical = new URL(currentPath, Astro.site);
   <body class:list={{ "print-resume": printable }}>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="mx-auto flex w-full max-w-[var(--content-max)] flex-col items-start gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+    <header class="mx-auto flex w-full max-w-[var(--content-max)] flex-col items-start gap-0 px-4 py-[0.55rem] sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
       <a href="/" class="inline-flex min-h-[44px] items-center font-display text-h3 text-white no-underline hover:underline decoration-blue decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Sierra Lee</a>
       <nav aria-label="Main">
-        <ul class="flex flex-wrap gap-x-[1rem]">
+        <ul class="flex flex-wrap gap-x-[0.85rem]">
           {
             portfolioPages.map((item) => (
               <li>
@@ -62,13 +62,12 @@ const canonical = new URL(currentPath, Astro.site);
       <slot />
     </main>
 
-    <footer class="mx-auto w-full max-w-[var(--content-max)] px-4 py-8">
+    <footer class="mx-auto w-full max-w-[var(--content-max)] px-4 py-[1.2rem]">
       <hr class="border-line" />
-      <div class="flex flex-wrap items-end justify-between gap-4 pt-6">
-        <!-- Sign-off block: design.md §6 — Permanent Marker, once per page max. -->
-        <p class="sign-off text-h2">Believe it until you become it.</p>
+      <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 pt-[0.7rem]">
+        <p class="sign-off text-small">Believe it until you become it.</p>
+        <p class="text-small text-ink-60">© {new Date().getFullYear()} Sierra Lee.</p>
       </div>
-      <p class="pt-4 text-small text-ink-60">© {new Date().getFullYear()} Sierra Lee. San Diego, CA.</p>
     </footer>
   </body>
 </html>

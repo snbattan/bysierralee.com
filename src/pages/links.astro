@@ -1,35 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const tiles = [
-  { label: 'Instagram', note: '@bysierralee · lifting heavy & living intentionally', href: 'https://www.instagram.com/bysierralee/' },
-  { label: 'About', note: 'From checking boxes to choosing the life', href: '/about' },
-  { label: 'Résumé', note: 'Engineering management and experience', href: '/resume' },
+const links = [
+  { label: 'Instagram', note: '@bysierralee', href: 'https://www.instagram.com/bysierralee/', external: true },
+  { label: 'About', note: 'A little about me', href: '/about' },
+  { label: 'Résumé', note: 'Engineering and leadership', href: '/resume' },
 ];
 ---
 
-<BaseLayout
-  title="Links"
-  description="Find Sierra Lee on Instagram, read her story, or view her résumé."
->
-  <section class="mx-auto w-full max-w-[var(--content-max)] px-4 pt-10 pb-12">
-    <h1 class="font-display text-display leading-none break-words">everything, in one place</h1>
-    <p class="max-w-[var(--column-max)] pt-6 text-body text-ink-80">
-      Find me on Instagram, or get to know the person behind it.
-    </p>
-
-    <div class="grid gap-4 pt-10 sm:grid-cols-2">
-      {
-        tiles.map((tile) => (
-          <a
-            href={tile.href}
-            class="tile-lift block rounded-card bg-white p-6 shadow-soft no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            <span class="font-display text-h2 text-blue-deep">{tile.label}</span>
-            <span class="block pt-2 text-small text-night-2">{tile.note}</span>
+<BaseLayout title="Links" description="Find Sierra Lee on Instagram, read her story, or view her résumé.">
+  <section class="document-column">
+    <h1 class="font-display text-display leading-none break-words">Links</h1>
+    <ul class="link-index" aria-label="Sierra’s links">
+      {links.map(({ label, note, href, external }) => (
+        <li>
+          <a href={href}>
+            <span class="link-copy"><strong>{label}</strong><span>{note}</span></span>
+            <svg class="link-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d={external ? "M4 12l8-8M6 4h6v6" : "M3 8h9m-4-4 4 4-4 4"} /></svg>
           </a>
-        ))
-      }
-    </div>
+        </li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
+
+<style>
+  .link-index { margin-top: 1.5rem; border-top: 1px solid var(--line); }
+  .link-index li { border-bottom: 1px solid var(--line); }
+  .link-index a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+    padding-block: 0.38rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .link-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.65rem; }
+  .link-copy strong { font-weight: 600; }
+  .link-copy span { font-size: 0.875rem; color: var(--ink-80); }
+  .link-arrow { flex: none; color: var(--accent-readable); }
+  .link-index a:hover strong { text-decoration: underline; text-underline-offset: 0.22em; }
+  .link-index a:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
+</style>

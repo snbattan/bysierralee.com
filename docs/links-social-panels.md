@@ -1,7 +1,7 @@
 # Links social previews
 
-The Instagram disclosure uses six local cover images, each linking to its original post. This is a fixed set, not a live Instagram feed. Instagram's native embeds were not reliably available during testing. To refresh the set, replace the images under `public/images/social/` and update the corresponding post URLs and alt text together.
+Instagram opens six fixed post covers, each linking to its original post. Pinterest opens six fixed, staggered Pin cards from [The Best Me](https://www.pinterest.com/bysierralee/the-best-me/), using thumbnails hosted by Pinterest and linking to the original Pins. The direct board link remains available if a thumbnail cannot load. Neither set auto-updates.
 
-The Pinterest disclosure requests the official board widget on first open, for [The Best Me](https://www.pinterest.com/bysierralee/the-best-me/). The direct board link is always available, including when the widget or its assets cannot load. No social credentials are needed. Before deploying, verify the widget renders from the hosted origin, and verify the six Instagram destinations against the current account.
+Pinterest's native widget did not render reliably in preview, so these cards do not load the optional Pinterest widget script. The source for the selected public Pins was Pinterest’s public board widget data. To refresh the sets, update the post and Pin arrays in `src/pages/links.astro`, keeping URLs and alt text paired.
 
-The collage has no heading. The Pinterest add-on controls its own design. The background belongs to the entire Links page, not to a card.
+Keep the cobalt background full bleed and both previews inside their collapsible link rows.

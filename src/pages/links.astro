@@ -7,47 +7,112 @@ const links = [
 ] as const;
 ---
 
-<BaseLayout title="Links" description="Find Sierra Lee on Instagram and Pinterest. ShopMy is coming soon.">
-  <section class="document-column" aria-labelledby="links-title">
-    <h1 id="links-title" class="font-display text-display leading-none">Links</h1>
-    <ul class="link-index" aria-label="Sierra’s links">
-      {links.map(({ label, href }) => (
-        <li>
-          <a class="link-row" href={href}>
-            <span>{label}</span>
-            <svg class="link-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12l8-8M6 4h6v6" /></svg>
-          </a>
+<BaseLayout hideHeader hideFooter title="Links" description="Find Sierra Lee on Instagram and Pinterest. ShopMy is coming soon.">
+  <section class="bio-card" aria-labelledby="bio-name">
+    <svg class="paper" aria-hidden="true" focusable="false" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="bio-paper" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".79 .34" numOctaves="3" seed="23" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#bio-paper)" />
+    </svg>
+    <div class="bio-content">
+      <nav aria-label="Main">
+        <a class="home" href="/">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 8H3m4-4L3 8l4 4" /></svg>
+          Home
+        </a>
+      </nav>
+      <h1 class="wordmark" id="bio-name">{'@bysierralee'}</h1>
+      <ul class="bio-links" aria-label="Sierra’s links">
+        {links.map(({ label, href }) => (
+          <li>
+            <a class="link-row" href={href}>
+              <span>{label}</span>
+              <svg class="arrow" aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12l8-8M6 4h6v6" /></svg>
+            </a>
+          </li>
+        ))}
+        <li class="link-row pending">
+          <span>ShopMy</span>
+          <span class="status">Coming soon</span>
         </li>
-      ))}
-      <li class="link-row">
-        <span>ShopMy</span>
-        <span class="link-status">Coming soon</span>
-      </li>
-    </ul>
+      </ul>
+    </div>
   </section>
 </BaseLayout>
 
 <style>
-  .link-index {
-    max-width: 29rem;
-    margin-block-start: 1.5rem;
-    border-block-start: 1px solid var(--line);
-    font-family: var(--font-sans);
+  .bio-card {
+    position: relative;
+    isolation: isolate;
+    width: min(calc(100% - 1.5rem), 27rem);
+    margin: clamp(.75rem, 7vh, 4rem) auto 1rem;
+    border-radius: .55rem;
+    background:
+      radial-gradient(ellipse at 91% 10%, #557ede73 0%, #3260c72f 41%, transparent 69%),
+      linear-gradient(118deg, #142851 0%, #234492 56%, #3458a5 100%);
   }
-  .link-index li { border-block-end: 1px solid var(--line); }
+  .paper {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    mix-blend-mode: soft-light;
+    opacity: .27;
+    pointer-events: none;
+  }
+  .bio-content { position: relative; padding: .55rem clamp(1.1rem, 6vw, 1.9rem) 2.1rem; }
+  .home {
+    display: inline-flex;
+    min-height: 44px;
+    gap: .4rem;
+    align-items: center;
+    color: #e4eeff;
+    font: 400 .93rem var(--font-sans);
+    text-decoration: none;
+  }
+  .wordmark {
+    margin: 2rem 0 2.05rem;
+    color: #2c50a2;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 8.6vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1.18;
+    letter-spacing: .035em;
+    text-align: center;
+    text-shadow:
+      .012em -.016em .012em #9cb4ecbb,
+      .027em -.033em .038em #8fabed74,
+      -.012em .018em .015em #0c1d46,
+      -.035em .043em .045em #0a173bc0,
+      -.058em .066em .085em #0e1a3d9c;
+  }
+  .bio-links { display: grid; gap: .55rem; font-family: var(--font-sans); }
   .link-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
     min-height: 48px;
-    padding-block: 0.25rem;
+    padding: .2rem .85rem;
+    gap: .5rem;
+    border: 1px solid #a8c1ff61;
+    border-radius: .35rem;
+    background: #101d444d;
+    color: #f4f7ff;
+    font-size: 1.125rem;
     font-weight: 500;
-    color: inherit;
     text-decoration: none;
   }
-  .link-status { font-size: 0.875rem; font-weight: 400; color: var(--ink-80); }
-  .link-arrow { flex: none; color: var(--accent-readable); }
-  a.link-row:hover span { text-decoration: underline; text-underline-offset: 0.22em; }
-  a.link-row:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
+  .link-row.pending { border-color: #a8c1ff45; background: transparent; color: #e3edff; }
+  .status { color: #e3edff; font-size: .9rem; font-weight: 400; }
+  .arrow { flex: none; color: #cbdbff; }
+  a.link-row:hover { background: #101d4480; border-color: #b9ceff; }
+  a.home:hover { text-decoration: underline; text-underline-offset: .18em; }
+  a:focus-visible { outline: 2px solid #f4f7ff; outline-offset: 3px; }
+  @media (forced-colors: active) {
+    .bio-card, .link-row { border: 1px solid CanvasText; }
+    .paper { display: none; }
+    .wordmark { color: CanvasText; text-shadow: none; }
+  }
 </style>

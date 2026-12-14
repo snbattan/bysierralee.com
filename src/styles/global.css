@@ -283,3 +283,27 @@ body {
     break-after: avoid;
   }
 }
+
+/* Tactile controls borrow the cobalt panel's directional light. */
+[data-tactile] {
+  --tactile-rest: linear-gradient(155deg, #d3e3ff29 0%, #8daefb24 43%, #1d3c811f 100%);
+  --tactile-inset: linear-gradient(160deg, #081b4a5e, #1534772b);
+  --tactile-raised-shadow: 0 1px 1px #08163480, 0 4px 8px #09163665, inset 0 1px 1px #d7e7ff30;
+  --tactile-inset-shadow: inset 0 2px 5px #070f2baa, inset 0 -1px 0 #b9d1ff41;
+  border: 0;
+  background: var(--tactile-rest);
+  box-shadow: var(--tactile-raised-shadow);
+}
+[data-tactile]:active {
+  background: var(--tactile-inset);
+  box-shadow: var(--tactile-inset-shadow);
+}
+@media (hover: hover) {
+  [data-tactile]:hover {
+    background: var(--tactile-inset);
+    box-shadow: var(--tactile-inset-shadow);
+  }
+}
+@media (forced-colors: active) {
+  [data-tactile] { outline: 1px solid ButtonText; }
+}

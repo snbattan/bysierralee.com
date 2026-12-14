@@ -1,4 +1,5 @@
 ---
+import PortfolioMenu from '../components/PortfolioMenu.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const links = [
@@ -17,24 +18,19 @@ const links = [
       <rect width="100%" height="100%" filter="url(#bio-paper)" />
     </svg>
     <div class="bio-content">
-      <nav aria-label="Main">
-        <a class="home" href="/">
-          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 8H3m4-4L3 8l4 4" /></svg>
-          Home
-        </a>
-      </nav>
+      <PortfolioMenu />
       <h1 class="wordmark" id="bio-name">{'@bysierralee'}</h1>
       <ul class="bio-links" aria-label="Sierra’s links">
         {links.map(({ label, href }) => (
           <li>
             <a class="link-row" href={href}>
-              <span>{label}</span>
+              <span class="link-label">{label === 'Instagram' ? <svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg> : <svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-4.37 23.18c-.1-.95-.2-2.41.04-3.45l1.41-5.96s-.36-.72-.36-1.78c0-1.67.97-2.92 2.17-2.92 1.02 0 1.51.76 1.51 1.68 0 1.03-.65 2.55-.98 3.97-.28 1.19.59 2.16 1.76 2.16 2.11 0 3.72-2.23 3.72-5.44 0-2.84-2.04-4.83-4.95-4.83-3.37 0-5.35 2.52-5.35 5.13 0 1.02.39 2.11.89 2.7.1.11.11.21.08.34l-.33 1.36c-.05.22-.17.27-.4.16-1.49-.69-2.42-2.86-2.42-4.6 0-3.74 2.72-7.18 7.84-7.18 4.12 0 7.33 2.94 7.33 6.88 0 4.11-2.59 7.41-6.19 7.41-1.21 0-2.35-.63-2.74-1.37l-.75 2.82c-.27 1.03-1 2.32-1.49 3.11A12 12 0 1 0 12 0z" /></svg>}<span>{label}</span></span>
               <svg class="arrow" aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12l8-8M6 4h6v6" /></svg>
             </a>
           </li>
         ))}
         <li class="link-row pending">
-          <span>ShopMy</span>
+          <span class="link-label"><svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8Z" /><path d="M9 10V6a3 3 0 1 1 6 0v4" /></svg><span>ShopMy</span></span>
           <span class="status">Coming soon</span>
         </li>
       </ul>
@@ -62,18 +58,9 @@ const links = [
     opacity: .27;
     pointer-events: none;
   }
-  .bio-content { position: relative; padding: .55rem clamp(1.1rem, 6vw, 1.9rem) 2.1rem; }
-  .home {
-    display: inline-flex;
-    min-height: 44px;
-    gap: .4rem;
-    align-items: center;
-    color: #e4eeff;
-    font: 400 .93rem var(--font-sans);
-    text-decoration: none;
-  }
+  .bio-content { position: relative; padding: 5.45rem clamp(1.1rem, 6vw, 1.9rem) 2.1rem; }
   .wordmark {
-    margin: 2rem 0 2.05rem;
+    margin: 0 0 2.05rem;
     color: #2c50a2;
     font-family: var(--font-display);
     font-size: clamp(1.75rem, 8.6vw, 2.65rem);
@@ -106,10 +93,11 @@ const links = [
   }
   .link-row.pending { border-color: #a8c1ff45; background: transparent; color: #e3edff; }
   .status { color: #e3edff; font-size: .9rem; font-weight: 400; }
+  .link-label { display: flex; align-items: center; gap: .65rem; }
+  .brand-icon { width: 1.15rem; height: 1.15rem; flex: none; }
   .arrow { flex: none; color: #cbdbff; }
   a.link-row:hover { background: #101d4480; border-color: #b9ceff; }
-  a.home:hover { text-decoration: underline; text-underline-offset: .18em; }
-  a:focus-visible { outline: 2px solid #f4f7ff; outline-offset: 3px; }
+  a.link-row:focus-visible { outline: 2px solid #f4f7ff; outline-offset: 3px; }
   @media (forced-colors: active) {
     .bio-card, .link-row { border: 1px solid CanvasText; }
     .paper { display: none; }

@@ -1,6 +1,9 @@
 ---
 import PortfolioMenu from '../components/PortfolioMenu.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getInstagramFeed } from '../lib/instagram-feed';
+
+const feed = await getInstagramFeed({ token: process.env.INSTAGRAM_ACCESS_TOKEN, version: process.env.INSTAGRAM_GRAPH_VERSION });
 
 // White S extracted from the official ShopMy badge, without its black disk.
 // Source: https://static.shopmy.us/Logo/logo_badge.png
@@ -39,6 +42,21 @@ const links = [
         </li>
       </ul>
     </div>
+  </section>
+  <section class="instagram-feed" aria-labelledby="instagram-feed-title">
+    <div class="feed-heading">
+      <h2 id="instagram-feed-title" class="font-display">{feed.current ? 'Latest on Instagram' : 'From Instagram'}</h2>
+      <a href={feed.profile}>See all on Instagram <span aria-hidden="true">↗</span></a>
+    </div>
+    <ul class="embed-grid">
+      {feed.posts.map((url, index) => (
+        <li class="embed-card">
+          <iframe title={`Instagram post ${index + 1} by @bysierralee`} src={url + 'embed/'} loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <a href={url} aria-label={`Open Instagram post ${index + 1}`}>Open on Instagram <span aria-hidden="true">↗</span></a>
+        </li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>
 
@@ -102,6 +120,19 @@ const links = [
   .arrow { flex: none; color: #cbdbff; }
   a.link-row:hover { background: #101d4480; border-color: #b9ceff; }
   a.link-row:focus-visible { outline: 2px solid #f4f7ff; outline-offset: 3px; }
+  .instagram-feed {
+    width: min(calc(100% - 1.5rem), 53rem);
+    margin: 3rem auto 3.5rem;
+    font-family: var(--font-sans);
+  }
+  .feed-heading { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; justify-content: space-between; margin-bottom: 1.2rem; }
+  .feed-heading h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 2.2rem); line-height: 1.1; }
+  .instagram-feed a { color: var(--accent-readable); text-decoration: none; }
+  .instagram-feed a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .embed-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); }
+  .embed-card { min-width: 0; border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; background: var(--night-2); }
+  .embed-card iframe { display: block; width: 100%; height: clamp(28rem, 116vw, 32rem); border: 0; background: #fff; }
+  .embed-card a { display: inline-flex; min-height: 44px; gap: .4rem; align-items: center; padding-inline: .75rem; }
   @media (forced-colors: active) {
     .bio-card, .link-row { border: 1px solid CanvasText; }
     .paper { display: none; }

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
+  hideHeader
   title="Sierra Lee"
   description="Lifting heavy & living intentionally. Fitness, mindset, and a life built on purpose, by Sierra Lee in San Diego."
 >
@@ -14,6 +15,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </filter>
       <rect width="100%" height="100%" filter="url(#cobalt-paper-grain)" />
     </svg>
+    <details class="hero-menu" id="hero-menu">
+      <summary aria-label="Navigation menu">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
+      </summary>
+      <nav aria-label="Main">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/links">Links</a>
+        <a href="/about">About Sierra</a>
+        <a href="/resume">Tech Stuff</a>
+      </nav>
+    </details>
     <h1 id="hero-name" class="cobalt-hero__name">{'@bysierralee'}</h1>
   </section>
 </BaseLayout>
@@ -25,7 +37,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     display: grid;
     align-items: center;
     justify-items: center;
-    overflow: hidden;
     width: min(calc(100% - clamp(1.5rem, 6vw, 6rem)), 80rem);
     min-block-size: clamp(14rem, 43vw, 35rem);
     margin: clamp(0.75rem, 2.5vw, 2.5rem) auto;
@@ -38,6 +49,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     position: absolute;
     inset: 0;
     z-index: 1;
+    border-radius: inherit;
+    overflow: hidden;
     mix-blend-mode: soft-light;
     opacity: .27;
     pointer-events: none;
@@ -60,9 +73,73 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       -.035em .043em .045em #0a173bc0,
       -.058em .066em .085em #0e1a3d9c;
   }
+  .hero-menu {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: clamp(0.4rem, 1.6vw, 1.1rem);
+    inset-inline-start: clamp(0.4rem, 1.6vw, 1.1rem);
+  }
+  .hero-menu summary {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    border-radius: 0.3rem;
+    place-items: center;
+    color: #e1eaff;
+    cursor: pointer;
+    list-style: none;
+  }
+  .hero-menu summary::-webkit-details-marker { display: none; }
+  .hero-menu summary:hover, .hero-menu[open] summary { background: #122754; }
+  .hero-menu summary:focus-visible, .hero-menu a:focus-visible {
+    outline: 2px solid #c7d8ff;
+    outline-offset: 2px;
+  }
+  .hero-menu nav {
+    position: absolute;
+    inset-block-start: calc(100% + 0.3rem);
+    inset-inline-start: 0;
+    width: max-content;
+    max-width: calc(100vw - 3rem);
+    padding: 0.25rem;
+    border: 1px solid #5773ab;
+    border-radius: 0.4rem;
+    background: #142751;
+    box-shadow: 0 0.5rem 1rem #08132c66;
+  }
+  .hero-menu a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding-inline: 0.75rem;
+    border-radius: 0.2rem;
+    color: #eef3ff;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .hero-menu a:hover, .hero-menu a[aria-current="page"] {
+    background: #254780;
+  }
   @media (forced-colors: active) {
     .cobalt-hero { border: 1px solid CanvasText; }
     .cobalt-hero__grain { display: none; }
     .cobalt-hero__name { color: CanvasText; text-shadow: none; }
   }
 </style>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('#hero-menu');
+  const toggle = menu?.querySelector('summary');
+  if (menu && toggle) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !menu.open) return;
+      menu.open = false;
+      if (menu.contains(document.activeElement)) toggle.focus();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+    });
+  }
+</script>

@@ -12,9 +12,10 @@ assert.deepEqual(htmlFiles.sort(), [...pages.values(), '404.html'].sort(), 'Unex
 
 for (const [route, file] of pages) {
   const html = await readFile(`dist/${file}`, 'utf8');
-  const navigation = html.match(/<nav aria-label="Main">([\s\S]*?)<\/nav>/)?.[1];
+  const navigation = html.match(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(navigation, `Missing primary navigation at ${route}`);
-  assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map((entry) => entry[1]), [...pages.keys()]);
+  const expectedNav = route === "/" ? ["/", "/links", "/about", "/resume"] : [...pages.keys()];
+  assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map((entry) => entry[1]), expectedNav);
   assert.ok(navigation.includes(`href="${route}" aria-current="page"`), `Missing active navigation at ${route}`);
   assert.ok(html.includes(`href="https://bysierralee.com${route}"`), `Missing canonical at ${route}`);
   assert.doesNotMatch(html, /href="\/(?:closet|story|privacy|terms|cookies)(?:[/"#?])/);

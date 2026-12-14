@@ -34,7 +34,7 @@ const links = [
           </li>
         ))}
         <li class="link-row pending">
-          <span class="link-label"><span class="brand-icon shopmy-ring" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.55" /></svg><img src={shopMyBadge} alt="" /></span><span>ShopMy</span></span>
+          <span class="link-label"><svg class="brand-icon shopmy-ring" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.55" stroke="currentColor" stroke-width="1.8" /><image href={shopMyBadge} x="8" y="6.5" width="8.175" height="10.9" /></svg><span>ShopMy</span></span>
           <span class="status">Coming soon</span>
         </li>
       </ul>
@@ -99,10 +99,6 @@ const links = [
   .status { color: #e3edff; font-size: .9rem; font-weight: 400; }
   .link-label { display: flex; align-items: center; gap: .65rem; }
   .brand-icon { width: 1.15rem; height: 1.15rem; flex: none; }
-  .shopmy-ring { display: grid; place-items: center; }
-  .shopmy-ring > * { grid-area: 1 / 1; }
-  .shopmy-ring svg { width: 100%; height: 100%; }
-  .shopmy-ring img { width: auto; height: .58rem; }
   .arrow { flex: none; color: #cbdbff; }
   a.link-row:hover { background: #101d4480; border-color: #b9ceff; }
   a.link-row:focus-visible { outline: 2px solid #f4f7ff; outline-offset: 3px; }

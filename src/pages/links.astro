@@ -11,10 +11,19 @@ const links = [
   { label: 'Instagram', href: 'https://www.instagram.com/bysierralee/' },
   { label: 'Pinterest', href: 'https://www.pinterest.com/bysierralee/' },
 ] as const;
+const bestMe = 'https://www.pinterest.com/bysierralee/the-best-me/';
+const instagramPosts = [
+  ['reel','DhOSTgLhjqr','Fitness progress Reel'],
+  ['p','DgqPLh9kcPq','Birthday portraits in a lilac dress'],
+  ['p','Dgk37FAGGb9','Matcha On Ice studio review'],
+  ['p','DggXhHNG8Z4','Poolside in cobalt'],
+  ['reel','DgaZ4CwCOKB','Gym mirror Reel'],
+  ['p','DgI2UTYklU3','Gym mirror photo in red'],
+] as const;
 ---
 
 <BaseLayout hideHeader hideFooter title="Links" description="Find Sierra Lee on Instagram and Pinterest. ShopMy is coming soon.">
-  <section class="bio-card" aria-labelledby="bio-name">
+  <section class="cobalt-page" aria-labelledby="bio-name">
     <svg class="paper" aria-hidden="true" focusable="false" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <filter id="bio-paper" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency=".79 .34" numOctaves="3" seed="23" stitchTiles="stitch" />
@@ -28,10 +37,31 @@ const links = [
       <ul class="bio-links" aria-label="Sierra’s links">
         {links.map(({ label, href }) => (
           <li>
-            <a class="link-row" data-tactile href={href}>
+            <details class="social-panel" name="social-previews">
+              <summary class="link-row" data-tactile>
               <span class="link-label">{label === 'Instagram' ? <svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg> : <svg class="brand-icon pinterest-icon" aria-hidden="true" viewBox="-17 -20 418 552" fill="currentColor"><path d="M204 6.5C101.4 6.5 0 74.9 0 185.6 0 256 39.6 296 63.6 296c9.9 0 15.6-27.6 15.6-35.4 0-9.3-23.7-29.1-23.7-67.8 0-80.4 61.2-137.4 140.4-137.4 68.1 0 118.5 38.7 118.5 109.8 0 53.1-21.3 152.7-90.3 152.7-24.9 0-46.2-18-46.2-43.8 0-37.8 26.4-74.4 26.4-113.4 0-66.2-93.9-54.2-93.9 25.8 0 16.8 2.1 35.4 9.6 50.7-13.8 59.4-42 147.9-42 209.1 0 18.9 2.7 37.5 4.5 56.4 3.4 3.8 1.7 3.4 6.9 1.5 50.4-69 48.6-82.5 71.4-172.8 12.3 23.4 44.1 36 69.3 36 106.2 0 153.9-103.5 153.9-196.8C384 71.3 298.2 6.5 204 6.5z" /></svg>}<span>{label}</span></span>
-              <svg class="arrow" aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12l8-8M6 4h6v6" /></svg>
-            </a>
+              <svg class="chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m4 6 4 4 4-4" /></svg>
+              </summary>
+              <div class="panel-content">
+                {label === 'Instagram' ? (
+                  <div class="photo-grid" aria-label="Instagram posts">
+                    {instagramPosts.map(([route, id, alt]) => (
+                      <a href={`https://www.instagram.com/${route}/${id}/`} target="_blank" rel="noopener noreferrer">
+                        <img src={`/images/social/${id}.webp`} alt={alt} width="232" height="290" loading="lazy" />
+                      </a>
+                    ))}
+                  </div>
+                ) : (
+                  <div class="pinterest-preview" data-pinterest-preview>
+                    <a data-pin-do="embedBoard" data-pin-board-width="330" data-pin-scale-height="315" data-pin-scale-width="78" href={bestMe} aria-hidden="true" tabindex="-1"></a>
+                  </div>
+                )}
+                <a class="visit-link" href={label === 'Instagram' ? href : bestMe} target="_blank" rel="noopener noreferrer">
+                  {label === 'Instagram' ? 'Open Instagram' : 'Open The Best Me'}
+                  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12l8-8M6 4h6v6" /></svg>
+                </a>
+              </div>
+            </details>
           </li>
         ))}
         <li class="link-row pending">
@@ -44,12 +74,10 @@ const links = [
 </BaseLayout>
 
 <style>
-  .bio-card {
+  .cobalt-page {
     position: relative;
     isolation: isolate;
-    width: min(calc(100% - 1.5rem), 27rem);
-    margin: clamp(.75rem, 7vh, 4rem) auto 1rem;
-    border-radius: .55rem;
+    min-height: 100svh;
     background:
       radial-gradient(ellipse at 91% 10%, #557ede73 0%, #3260c72f 41%, transparent 69%),
       linear-gradient(118deg, #142851 0%, #234492 56%, #3458a5 100%);
@@ -63,7 +91,12 @@ const links = [
     opacity: .27;
     pointer-events: none;
   }
-  .bio-content { position: relative; padding: 5.45rem clamp(1.1rem, 6vw, 1.9rem) 2.1rem; }
+  .bio-content {
+    position: relative;
+    width: min(100%, 27rem);
+    margin-inline: auto;
+    padding: clamp(5rem, 14vh, 7rem) clamp(1rem, 7vw, 2rem) 3rem;
+  }
   .wordmark {
     margin: 0 0 2.05rem;
     color: #2c50a2;
@@ -99,11 +132,43 @@ const links = [
   .link-label { display: flex; align-items: center; gap: .65rem; }
   .link-label > span:not(.brand-icon) { transform: translateY(2px); }
   .brand-icon { width: 1.15rem; height: 1.15rem; flex: none; }
-  .arrow { flex: none; color: #cbdbff; }
-  a.link-row:focus-visible { outline: 2px solid #f4f7ff; outline-offset: 3px; }
+  .chevron { flex: none; color: #cbdbff; }
+  .social-panel { border-radius: .35rem; }
+  .social-panel summary { list-style: none; cursor: pointer; }
+  .social-panel summary::-webkit-details-marker { display: none; }
+  .social-panel[open] { background: #10275555; box-shadow: inset 0 2px 8px #0b1c4266; }
+  .social-panel[open] > summary[data-tactile] { box-shadow: inset 0 2px 5px #0b1c4277; background: transparent; transform: none; }
+  .social-panel[open] > summary .chevron { transform: rotate(180deg); }
+  .panel-content { padding: .4rem .55rem .35rem; }
+  .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .3rem; }
+  .photo-grid a { display: block; border-radius: .25rem; overflow: hidden; }
+  .photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .pinterest-preview { display: grid; justify-items: center; overflow: auto; }
+  .visit-link { display: flex; align-items: center; justify-content: flex-end; gap: .35rem; min-height: 44px; color: #e3edff; font-size: .95rem; text-decoration: none; }
+  .visit-link:hover { text-decoration: underline; }
+  .photo-grid a:focus-visible, .visit-link:focus-visible, .link-row:focus-visible { outline: 2px solid #f4f7ff; outline-offset: 3px; }
   @media (forced-colors: active) {
-    .bio-card, .link-row { border: 1px solid CanvasText; }
+    .link-row { border: 1px solid CanvasText; }
     .paper { display: none; }
     .wordmark { color: CanvasText; text-shadow: none; }
   }
 </style>
+
+<script>
+  const preview = document.querySelector<HTMLElement>('[data-pinterest-preview]');
+  const panel = preview?.closest('details');
+  const loadPinterest = () => {
+    if (!preview || !panel?.open || preview.dataset.requested) return;
+    const anchor = preview.querySelector('a');
+    if (anchor && preview.clientWidth > 0) {
+      anchor.setAttribute('data-pin-board-width', String(Math.min(330, preview.clientWidth)));
+    }
+    preview.dataset.requested = 'true';
+    const script = document.createElement('script');
+    script.src = 'https://assets.pinterest.com/js/pinit.js';
+    script.async = true;
+    document.head.append(script);
+  };
+  panel?.addEventListener('toggle', loadPinterest);
+  loadPinterest();
+</script>

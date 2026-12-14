@@ -2,45 +2,52 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const links = [
-  { label: 'Instagram', note: '@bysierralee', href: 'https://www.instagram.com/bysierralee/', external: true },
-  { label: 'About', note: 'A little about me', href: '/about' },
-  { label: 'Résumé', note: 'Engineering and leadership', href: '/resume' },
-];
+  { label: 'Instagram', href: 'https://www.instagram.com/bysierralee/' },
+  { label: 'Pinterest', href: 'https://www.pinterest.com/bysierralee/' },
+] as const;
 ---
 
-<BaseLayout title="Links" description="Find Sierra Lee on Instagram, read her story, or view her résumé.">
-  <section class="document-column">
-    <h1 class="font-display text-display leading-none break-words">Links</h1>
+<BaseLayout title="Links" description="Find Sierra Lee on Instagram and Pinterest. ShopMy is coming soon.">
+  <section class="document-column" aria-labelledby="links-title">
+    <h1 id="links-title" class="font-display text-display leading-none">Links</h1>
     <ul class="link-index" aria-label="Sierra’s links">
-      {links.map(({ label, note, href, external }) => (
+      {links.map(({ label, href }) => (
         <li>
-          <a href={href}>
-            <span class="link-copy"><strong>{label}</strong><span>{note}</span></span>
-            <svg class="link-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d={external ? "M4 12l8-8M6 4h6v6" : "M3 8h9m-4-4 4 4-4 4"} /></svg>
+          <a class="link-row" href={href}>
+            <span>{label}</span>
+            <svg class="link-arrow" aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12l8-8M6 4h6v6" /></svg>
           </a>
         </li>
       ))}
+      <li class="link-row">
+        <span>ShopMy</span>
+        <span class="link-status">Coming soon</span>
+      </li>
     </ul>
   </section>
 </BaseLayout>
 
 <style>
-  .link-index { margin-top: 1.5rem; border-top: 1px solid var(--line); }
-  .link-index li { border-bottom: 1px solid var(--line); }
-  .link-index a {
+  .link-index {
+    max-width: 29rem;
+    margin-block-start: 1.5rem;
+    border-block-start: 1px solid var(--line);
+    font-family: var(--font-sans);
+  }
+  .link-index li { border-block-end: 1px solid var(--line); }
+  .link-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    min-height: 44px;
-    padding-block: 0.38rem;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding-block: 0.25rem;
+    font-weight: 500;
     color: inherit;
     text-decoration: none;
   }
-  .link-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.65rem; }
-  .link-copy strong { font-weight: 600; }
-  .link-copy span { font-size: 0.875rem; color: var(--ink-80); }
+  .link-status { font-size: 0.875rem; font-weight: 400; color: var(--ink-80); }
   .link-arrow { flex: none; color: var(--accent-readable); }
-  .link-index a:hover strong { text-decoration: underline; text-underline-offset: 0.22em; }
-  .link-index a:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
+  a.link-row:hover span { text-decoration: underline; text-underline-offset: 0.22em; }
+  a.link-row:focus-visible { outline: 2px solid var(--accent-readable); outline-offset: 3px; }
 </style>

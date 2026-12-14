@@ -9,9 +9,10 @@ interface Props {
   printable?: boolean;
   noindex?: boolean;
   hideHeader?: boolean;
+  hideFooter?: boolean;
 }
 
-const { title, description, ogImage = '/images/og-default.jpg', printable = false, noindex = false, hideHeader = false } = Astro.props;
+const { title, description, ogImage = '/images/og-default.jpg', printable = false, noindex = false, hideHeader = false, hideFooter = false } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonical = new URL(currentPath, Astro.site);
 
@@ -63,12 +64,12 @@ const canonical = new URL(currentPath, Astro.site);
       <slot />
     </main>
 
-    <footer class="mx-auto w-full max-w-[var(--content-max)] px-4 py-[1.2rem]">
+    {!hideFooter && <footer class="mx-auto w-full max-w-[var(--content-max)] px-4 py-[1.2rem]">
       <hr class="border-line" />
       <div class="flex flex-wrap justify-between gap-x-4 gap-y-1 pt-[0.7rem]">
         <p class="sign-off text-small">Believe it until you become it.</p>
         <p class="text-small text-ink-60">© {new Date().getFullYear()} Sierra Lee.</p>
       </div>
-    </footer>
+    </footer>}
   </body>
 </html>

@@ -28,6 +28,9 @@ for (const [route, file] of pages) {
   assert.ok(html.includes(`href="https://bysierralee.com${route}"`), `Missing canonical at ${route}`);
   if (route === '/links') {
     assert.match(html, /href="https:\/\/www\.instagram\.com\/bysierralee\//);
+    assert.equal([...html.matchAll(/<img src="\/images\/social\//g)].length, 6);
+    assert.equal([...html.matchAll(/href="https:\/\/www\.pinterest\.com\/pin\//g)].length, 6);
+    assert.equal([...html.matchAll(/name="social-previews"/g)].length, 2);
     assert.match(html, /href="https:\/\/www\.pinterest\.com\/bysierralee\//);
     assert.match(html, /ShopMy[\s\S]*Coming soon/);
   } else {

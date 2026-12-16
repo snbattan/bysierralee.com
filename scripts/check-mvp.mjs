@@ -26,6 +26,13 @@ for (const [route, file] of pages) {
   assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map((entry) => entry[1]), expectedNav);
   assert.ok(navigation.includes(`href="${route}" aria-current="page"`), `Missing active navigation at ${route}`);
   assert.ok(html.includes(`href="https://bysierralee.com${route}"`), `Missing canonical at ${route}`);
+  if (route === '/links') {
+    assert.match(html, /href="https:\/\/www\.instagram\.com\/bysierralee\//);
+    assert.match(html, /href="https:\/\/www\.pinterest\.com\/bysierralee\//);
+    assert.match(html, /ShopMy[\s\S]*Coming soon/);
+  } else {
+    assert.doesNotMatch(html, /Sierra’s links/);
+  }
   assert.doesNotMatch(html, /href="\/(?:closet|story|privacy|terms|cookies)(?:[/"#?])/);
 }
 const sitemap = await readFile('dist/sitemap.xml', 'utf8');

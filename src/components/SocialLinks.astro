@@ -1,0 +1,52 @@
+---
+// White S extracted from the official ShopMy badge, without its black disk.
+// Source: https://static.shopmy.us/Logo/logo_badge.png
+// Pinterest P: Font Awesome Free 6.7.2, Copyright 2024 Fonticons, Inc., CC BY 4.0 (https://fontawesome.com/license/free).
+const shopMyBadge = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAgCAYAAAAIXrg4AAACt0lEQVR42p2WO4iVRxSAv6tZNYIPTOEDdImwEJsoFhp8YGWjiIEgqSxiocYiSZWQgI0gWNtIAlopWGghiRhSRcFHUrgoGFGMiiiYLVYUk+xu/O+X5sw6/s6997/3wOF/zJnzzTkzc2ZaKj1kJrAceC/e/wP+BV4A48BEt87vdGn7NHQ9sKzQPh6QMeABcAO4CVwBnk1bqXX9WL3ta7mvfqaOqO+re+JfJzma+6s7P5wZVurPhQGgDqnfZ3ZT6oT6Sj3TCfB1dJgKw7/V4Q6ApPvUyeiXnhdLgJEYQRqN6i89nCfdov6VRXMrb58RU/E5MBsQpv+N0UwuAh8Bf0TfecDC+iSPqu0YQRWj+b1hBEnnqr9G3xV5iuaoj6OhnT0rdUOfENTT6rocMFd9UgCo3lWXDAB5Yw7+AZ6njMWzFe8jwG/AdgaUNKGj4TCvGy2gDawAfgLOA1v7JkQo2yMlrwo7s52lTPW6+oW6qEmK8o9L2UYrSVUDjas/qKubAoazDTPVpdZUhUhPqUt7AVA/VB9ljqouoHaAUlRj6q5eANTF6rkujkqSR3SgFyDpjmxn5o6qBqnb1gSQdL16Qn1eA7U7QFQfqrOaApIuVb9V7xUcltK1r19Arnuy8lIVAG31Qg44MABkfpx41tKVgHfUoWR8Vz02YDSXa44T7Ik6PxmdjZ8HBwCsrU16Av2pzs5PrzZwCPimz3J2PU6zVBxT0XwITCbA06isU8AR4Ms+Ic9q3y3gx7ya7s1uBinErxqmaFZ2IqYa9ihOymnAzsjjZHZcNp2T3bVrS6Vure/kDYW1PBHvx9UZHZxvjiKXBvRS/aRUi4bU79SrHXbnPXV/rJg1UadO1GwuqKvqg2gVbtcrgU3ARuADYDi0JKNx2T0JXCsZtBpc398FFgCL4lJF3KqfFlbPW/I/nSGjB4L1f6UAAAAASUVORK5CYII=';
+
+const links = [
+  { label: 'Instagram', href: 'https://www.instagram.com/bysierralee/' },
+  { label: 'Pinterest', href: 'https://www.pinterest.com/bysierralee/' },
+] as const;
+---
+
+
+<ul class="bio-links" aria-label="Sierra’s links">
+  {links.map(({ label, href }) => (
+    <li>
+      <a class="link-row" data-tactile href={href}>
+        <span class="link-label">{label === 'Instagram' ? <svg class="brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg> : <svg class="brand-icon pinterest-icon" aria-hidden="true" viewBox="-17 -20 418 552" fill="currentColor"><path d="M204 6.5C101.4 6.5 0 74.9 0 185.6 0 256 39.6 296 63.6 296c9.9 0 15.6-27.6 15.6-35.4 0-9.3-23.7-29.1-23.7-67.8 0-80.4 61.2-137.4 140.4-137.4 68.1 0 118.5 38.7 118.5 109.8 0 53.1-21.3 152.7-90.3 152.7-24.9 0-46.2-18-46.2-43.8 0-37.8 26.4-74.4 26.4-113.4 0-66.2-93.9-54.2-93.9 25.8 0 16.8 2.1 35.4 9.6 50.7-13.8 59.4-42 147.9-42 209.1 0 18.9 2.7 37.5 4.5 56.4 3.4 3.8 1.7 3.4 6.9 1.5 50.4-69 48.6-82.5 71.4-172.8 12.3 23.4 44.1 36 69.3 36 106.2 0 153.9-103.5 153.9-196.8C384 71.3 298.2 6.5 204 6.5z" /></svg>}<span>{label}</span></span>
+        <svg class="arrow" aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12l8-8M6 4h6v6" /></svg>
+      </a>
+    </li>
+  ))}
+  <li class="link-row pending">
+    <span class="link-label"><svg class="brand-icon shopmy-ring" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.65" stroke="currentColor" stroke-width="1.8" /><image href={shopMyBadge} x="7.19" y="5.39" width="9.825" height="13.1" /></svg><span>ShopMy</span></span>
+    <span class="status">Coming soon</span>
+  </li>
+</ul>
+
+<style>
+  .bio-links { inline-size: min(100%, 22rem); margin: 1.45rem auto 0; text-align: start; display: grid; gap: .55rem; font-family: var(--font-sans); }
+  .link-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    padding: .2rem .85rem;
+    gap: .5rem;
+    border-radius: .35rem;
+    color: #f4f7ff;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .link-row.pending { border-color: #a8c1ff45; background: transparent; color: #e3edff; }
+  .status { color: #e3edff; font-size: .9rem; font-weight: 400; }
+  .link-label { display: flex; align-items: center; gap: .65rem; }
+  .link-label > span:not(.brand-icon) { transform: translateY(2px); }
+  .brand-icon { width: 1.15rem; height: 1.15rem; flex: none; }
+  .arrow { flex: none; color: #cbdbff; }
+  a.link-row:focus-visible { outline: 2px solid #f4f7ff; outline-offset: 3px; }
+  @media (forced-colors: active) { .link-row { border: 1px solid CanvasText; } }
+</style>

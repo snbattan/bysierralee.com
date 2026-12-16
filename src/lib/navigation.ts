@@ -11,12 +11,12 @@ export const portfolioPages = [
   },
   {
     "href": "/my-story",
-    "label": "My story",
+    "label": "My Story",
     "description": "About Sierra Lee."
   },
   {
     "href": "/dev-work",
-    "label": "Dev work",
+    "label": "Dev Work",
     "description": "Sierra Lee’s work in software engineering."
   }
 ] as const;

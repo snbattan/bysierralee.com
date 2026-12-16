@@ -1,7 +1,7 @@
 # bysierralee.com
 
 Sierra Lee's portfolio — lifting heavy & living intentionally, at website
-scale. The launch prototype has four pages: Home (/), Links (/links), My story (/my-story), and Dev work (/dev-work).
+scale. The launch prototype has four pages: Home (/), Links (/links), My Story (/my-story), and Dev Work (/dev-work).
 
 ## Design contract
 
@@ -50,7 +50,7 @@ src/
   styles/global.css     all design.md tokens (CSS vars + Tailwind theme)
   layouts/BaseLayout.astro
   components/Sphere.astro   the signature moment (static placeholder for now)
-  pages/                Home, Links, My story, Dev work, 404, and sitemap
+  pages/                Home, Links, My Story, Dev Work, 404, and sitemap
   prototypes/           Deferred Closet and draft legal pages (not routable)
   content/              closet collections: pieces/ and fits/
   content.config.ts     collection schemas (Astro 5)

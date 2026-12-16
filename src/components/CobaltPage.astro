@@ -1,7 +1,9 @@
 ---
 import PortfolioMenu from '../components/PortfolioMenu.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { portfolioPages } from '../lib/navigation';
+import { portfolioPages, withBase } from '../lib/navigation';
+import titleFont from '@fontsource/league-spartan/files/league-spartan-latin-600-normal.woff2?url';
+const wordmarkFont = withBase('/fonts/TAN-Nimbus.woff2', import.meta.env.BASE_URL);
 
 interface Props {
   route: (typeof portfolioPages)[number]['href'];
@@ -16,6 +18,23 @@ const { label, description } = portfolioPages.find((page) => page.href === route
   title={label}
   description={description}
 >
+  <Fragment slot="head">
+    <link rel="preload" as="font" type="font/woff2" href={wordmarkFont} crossorigin="anonymous" />
+    <link rel="preload" as="font" type="font/woff2" href={titleFont} crossorigin="anonymous" />
+    <script is:inline>
+      (() => {
+        const font = '400 1em "TAN Nimbus"';
+        const wordmark = '@bysierralee';
+        if (!document.fonts || !window.matchMedia('(prefers-reduced-motion: no-preference) and (forced-colors: none)').matches || document.fonts.check(font, wordmark)) return;
+        const root = document.documentElement;
+        root.classList.add('wordmark-focusing');
+        const done = () => root.classList.remove('wordmark-focusing');
+        const deadline = window.setTimeout(done, 900);
+        const finish = () => { window.clearTimeout(deadline); done(); };
+        document.fonts.load(font, wordmark).then(finish, finish);
+      })();
+    </script>
+  </Fragment>
   <section class="cobalt-hero" aria-labelledby="page-title">
     <svg class="cobalt-hero__grain" aria-hidden="true" focusable="false" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <filter id="cobalt-paper-grain" color-interpolation-filters="sRGB">
@@ -89,6 +108,16 @@ const { label, description } = portfolioPages.find((page) => page.href === route
       -.012em .018em .015em #0c1d46,
       -.035em .043em .045em #0a173bc0,
       -.058em .066em .085em #0e1a3d9c;
+  }
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .cobalt-hero__name {
+      filter: blur(0);
+      transition: filter 240ms cubic-bezier(.2, .7, .25, 1);
+    }
+    :global(html.wordmark-focusing) .cobalt-hero__name {
+      filter: blur(2.5px);
+      transition: none;
+    }
   }
   @media (forced-colors: active) {
     .cobalt-hero { border: 1px solid CanvasText; }

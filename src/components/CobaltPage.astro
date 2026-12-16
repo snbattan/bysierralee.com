@@ -35,7 +35,7 @@ const { label, description } = portfolioPages.find((page) => page.href === route
       })();
     </script>
   </Fragment>
-  <section class="cobalt-hero" aria-labelledby="page-title">
+  <section class:list={["cobalt-hero", { "cobalt-hero--with-content": Astro.slots.has("default") }]} aria-labelledby="page-title">
     <svg class="cobalt-hero__grain" aria-hidden="true" focusable="false" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <filter id="cobalt-paper-grain" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency=".79 .34" numOctaves="3" seed="23" stitchTiles="stitch" />
@@ -47,6 +47,7 @@ const { label, description } = portfolioPages.find((page) => page.href === route
     <div class="cobalt-hero__type">
       <p class="cobalt-hero__name">@bysierralee</p>
       <h1 id="page-title" class="cobalt-hero__title">{label}</h1>
+      <slot />
     </div>
   </section>
 </BaseLayout>
@@ -65,6 +66,12 @@ const { label, description } = portfolioPages.find((page) => page.href === route
       radial-gradient(ellipse at 91% 10%, #557ede73 0%, #3260c72f 41%, transparent 69%),
       linear-gradient(118deg, #142851 0%, #234492 56%, #3458a5 100%);
   }
+  .cobalt-hero--with-content {
+    align-items: start;
+    padding: clamp(4.25rem, 14dvh, 8rem) 1.125rem 3rem;
+  }
+  .cobalt-hero--with-content .cobalt-hero__type { width: min(100%, 38rem); }
+  .cobalt-hero--with-content .cobalt-hero__title { position: static; margin-block-start: .42rem; }
   .cobalt-hero__grain {
     position: absolute;
     inset: 0;

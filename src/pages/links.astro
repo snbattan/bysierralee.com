@@ -1,6 +1,9 @@
 ---
 import CobaltPage from '../components/CobaltPage.astro';
+import SocialLinks from '../components/SocialLinks.astro';
 export const prerender = true;
 ---
 
-<CobaltPage route="/links" />
+<CobaltPage route="/links">
+  <SocialLinks />
+</CobaltPage>

@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { portfolioPages } from '../lib/navigation';
+import { portfolioPages, withBase } from '../lib/navigation';
 
 interface Props {
   title: string;
@@ -14,7 +14,9 @@ interface Props {
 
 const { title, description, ogImage = '/images/og-default.jpg', printable = false, noindex = false, hideHeader = false, hideFooter = false } = Astro.props;
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
-const canonical = new URL(currentPath, Astro.site);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const publicPath = base && (currentPath === base || currentPath.startsWith(`${base}/`)) ? currentPath.slice(base.length) || '/' : currentPath;
+const canonical = new URL(publicPath, Astro.site);
 
 ---
 
@@ -34,21 +36,22 @@ const canonical = new URL(currentPath, Astro.site);
     <meta property="og:image" content={new URL(ogImage, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <style is:inline set:html={`@font-face{font-family:'TAN Nimbus';src:url('${withBase('/fonts/TAN-Nimbus.woff2', import.meta.env.BASE_URL)}') format('woff2');font-weight:400;font-style:normal;font-display:swap}`}></style>
     <slot name="head" />
   </head>
   <body class:list={{ "print-resume": printable }}>
     <a class="skip-link" href="#main">Skip to content</a>
 
     {!hideHeader && <header class="mx-auto flex w-full max-w-[var(--content-max)] flex-col items-start gap-0 px-4 py-[0.55rem] sm:flex-row sm:items-center sm:justify-between sm:gap-x-4">
-      <a href="/" class="inline-flex min-h-[44px] items-center font-display text-h3 text-white no-underline hover:underline decoration-blue decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Sierra Lee</a>
+      <a href={withBase('/', import.meta.env.BASE_URL)} class="inline-flex min-h-[44px] items-center font-display text-h3 text-white no-underline hover:underline decoration-blue decoration-2 underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Sierra Lee</a>
       <nav aria-label="Main">
         <ul class="flex flex-wrap gap-x-[0.85rem]">
           {
             portfolioPages.map((item) => (
               <li>
                 <a
-                  href={item.href}
-                  aria-current={currentPath === item.href ? 'page' : undefined}
+                  href={withBase(item.href, import.meta.env.BASE_URL)}
+                  aria-current={publicPath === item.href ? 'page' : undefined}
                   class="inline-flex min-h-[44px] items-center font-medium text-white no-underline decoration-blue decoration-2 underline-offset-4 hover:underline aria-[current=page]:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                 >
                   {item.label}

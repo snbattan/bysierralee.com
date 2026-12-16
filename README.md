@@ -1,7 +1,7 @@
 # bysierralee.com
 
 Sierra Lee's portfolio — lifting heavy & living intentionally, at website
-scale. The launch prototype has four pages: Home, About, Links, and Résumé.
+scale. The launch prototype has four pages: Home (/), Links (/links), My story (/my-story), and Dev work (/dev-work).
 
 ## Design contract
 
@@ -50,7 +50,7 @@ src/
   styles/global.css     all design.md tokens (CSS vars + Tailwind theme)
   layouts/BaseLayout.astro
   components/Sphere.astro   the signature moment (static placeholder for now)
-  pages/                Home, About, Links, Résumé, 404, and sitemap
+  pages/                Home, Links, My story, Dev work, 404, and sitemap
   prototypes/           Deferred Closet and draft legal pages (not routable)
   content/              closet collections: pieces/ and fits/
   content.config.ts     collection schemas (Astro 5)
@@ -63,7 +63,6 @@ webflow.json            Webflow Cloud manifest
 
 ## Status
 
-Working four-page prototype. The hero photo, share image, final copy, font
-rights, and any applicable legal copy need review before deployment. The
+The first release intentionally uses the same cobalt Astro template for all four routes, with League Spartan titles. Earlier page drafts are preserved under `src/prototypes/`. Confirm the TAN Nimbus webfont license before publishing publicly. The
 Closet and legal drafts remain in source, outside the generated routes.
 The primary navigation and sitemap use the same four-page allowlist.

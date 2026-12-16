@@ -1,6 +1,8 @@
 import type { APIRoute } from 'astro';
 import { portfolioPages } from '../lib/navigation';
 
+export const prerender = true;
+
 export const GET: APIRoute = ({ site }) => {
   const urls = portfolioPages.map(({ href }) =>
     `  <url><loc>${new URL(href, site).href}</loc></url>`

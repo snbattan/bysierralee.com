@@ -15,12 +15,14 @@ for (const [route, file] of pages) {
   const navigation = html.match(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(navigation, `Missing primary navigation at ${route}`);
   const expectedNav = [...pages.keys()];
-  const titles = ['Home', 'Links', 'My story', 'Dev work'];
+  const titles = ['Home', 'Links', 'My Story', 'Dev Work'];
   assert.match(html, new RegExp(`<h1 id="page-title"[^>]*>${titles[expectedNav.indexOf(route)]}</h1>`));
   const title = titles[expectedNav.indexOf(route)];
   assert.ok(html.includes(`<title>${title} — Sierra Lee</title>`));
   assert.ok(html.includes(`property="og:title" content="${title}"`));
   assert.match(html, /@bysierralee/);
+  assert.match(html, /rel="preload" as="font" type="font\/woff2" href="\/fonts\/TAN-Nimbus\.woff2" crossorigin="anonymous"/);
+  assert.match(html, /rel="preload" as="font"[^>]*league-spartan-latin-600-normal[^>]*crossorigin="anonymous"/);
   assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map((entry) => entry[1]), expectedNav);
   assert.ok(navigation.includes(`href="${route}" aria-current="page"`), `Missing active navigation at ${route}`);
   assert.ok(html.includes(`href="https://bysierralee.com${route}"`), `Missing canonical at ${route}`);

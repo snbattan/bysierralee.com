@@ -22,13 +22,6 @@
 /* binary, so it is added to GitHub outside the text snapshot push.    */
 /* Permanent Marker (sign-off font, replacing Holiday on the site by   */
 /* Sierra's call, Dec 3, 2026) loads via fontsource above.             */
-@font-face {
-  font-family: 'TAN Nimbus';
-  src: url('/fonts/TAN-Nimbus.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
 
 
 :root {

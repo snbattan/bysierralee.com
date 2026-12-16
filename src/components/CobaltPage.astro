@@ -1,0 +1,99 @@
+---
+import PortfolioMenu from '../components/PortfolioMenu.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { portfolioPages } from '../lib/navigation';
+
+interface Props {
+  route: (typeof portfolioPages)[number]['href'];
+}
+const { route } = Astro.props;
+const { label, description } = portfolioPages.find((page) => page.href === route)!;
+---
+
+<BaseLayout
+  hideHeader
+  title={label}
+  description={description}
+>
+  <section class="cobalt-hero" aria-labelledby="page-title">
+    <svg class="cobalt-hero__grain" aria-hidden="true" focusable="false" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <filter id="cobalt-paper-grain" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency=".79 .34" numOctaves="3" seed="23" stitchTiles="stitch" />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#cobalt-paper-grain)" />
+    </svg>
+    <PortfolioMenu />
+    <div class="cobalt-hero__type">
+      <p class="cobalt-hero__name">@bysierralee</p>
+      <h1 id="page-title" class="cobalt-hero__title">{label}</h1>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cobalt-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    width: min(calc(100% - clamp(1.5rem, 6vw, 6rem)), 80rem);
+    min-block-size: clamp(14rem, 43vw, 35rem);
+    margin: clamp(0.75rem, 2.5vw, 2.5rem) auto;
+    border-radius: 0.55rem;
+    background:
+      radial-gradient(ellipse at 91% 10%, #557ede73 0%, #3260c72f 41%, transparent 69%),
+      linear-gradient(118deg, #142851 0%, #234492 56%, #3458a5 100%);
+  }
+  .cobalt-hero__grain {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    overflow: hidden;
+    mix-blend-mode: soft-light;
+    opacity: .27;
+    pointer-events: none;
+  }
+  .cobalt-hero__type {
+    position: relative;
+    z-index: 1;
+    padding-inline: .5rem;
+    text-align: center;
+    transform: translateY(-0.05em);
+  }
+  .cobalt-hero__title {
+    position: absolute;
+    inset: calc(100% + .42rem) 0 auto;
+    margin: 0;
+    color: #eef3ff;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: clamp(1rem, 1.6vw, 1.25rem);
+    line-height: 1.25;
+  }
+  .cobalt-hero__name {
+    position: relative;
+    margin: 0;
+    padding-inline-start: 0.035em;
+    color: #2c50a2;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 5.1vw, 4.35rem);
+    font-weight: 400;
+    letter-spacing: 0.035em;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-shadow:
+      .012em -.016em .012em #9cb4ecbb,
+      .027em -.033em .038em #8fabed74,
+      -.012em .018em .015em #0c1d46,
+      -.035em .043em .045em #0a173bc0,
+      -.058em .066em .085em #0e1a3d9c;
+  }
+  @media (forced-colors: active) {
+    .cobalt-hero { border: 1px solid CanvasText; }
+    .cobalt-hero__grain { display: none; }
+    .cobalt-hero__name, .cobalt-hero__title { color: CanvasText; text-shadow: none; }
+  }
+</style>

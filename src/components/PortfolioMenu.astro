@@ -1,4 +1,5 @@
 ---
+import { portfolioPages, withBase } from '../lib/navigation';
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
@@ -7,10 +8,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 5h14M3 10h14M3 15h14" /></svg>
       </summary>
       <nav aria-label="Main">
-        <a href="/" aria-current={currentPath === '/' ? 'page' : undefined}>Home</a>
-        <a href="/links" aria-current={currentPath === '/links' ? 'page' : undefined}>Links</a>
-        <a href="/about" aria-current={currentPath === '/about' ? 'page' : undefined}>About Sierra</a>
-        <a href="/resume" aria-current={currentPath === '/resume' ? 'page' : undefined}>Tech Stuff</a>
+        {portfolioPages.map(({ href, label }) => {
+          const target = withBase(href, import.meta.env.BASE_URL);
+          return <a href={target} aria-current={(target.replace(/\/$/, '') || '/') === currentPath ? 'page' : undefined}>{label}</a>;
+        })}
       </nav>
     </details>
 

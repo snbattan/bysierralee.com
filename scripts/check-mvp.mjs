@@ -3,9 +3,9 @@ import { readFile, readdir } from 'node:fs/promises';
 
 const pages = new Map([
   ['/', 'index.html'],
-  ['/about', 'about/index.html'],
   ['/links', 'links/index.html'],
-  ['/resume', 'resume/index.html'],
+  ['/my-story', 'my-story/index.html'],
+  ['/dev-work', 'dev-work/index.html'],
 ]);
 const htmlFiles = (await readdir('dist', { recursive: true })).filter((file) => file.endsWith('.html'));
 assert.deepEqual(htmlFiles.sort(), [...pages.values(), '404.html'].sort(), 'Unexpected public HTML route');
@@ -14,7 +14,13 @@ for (const [route, file] of pages) {
   const html = await readFile(`dist/${file}`, 'utf8');
   const navigation = html.match(/<nav aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(navigation, `Missing primary navigation at ${route}`);
-  const expectedNav = route === "/" || route === "/links" ? ["/", "/links", "/about", "/resume"] : [...pages.keys()];
+  const expectedNav = [...pages.keys()];
+  const titles = ['Home', 'Links', 'My story', 'Dev work'];
+  assert.match(html, new RegExp(`<h1 id="page-title"[^>]*>${titles[expectedNav.indexOf(route)]}</h1>`));
+  const title = titles[expectedNav.indexOf(route)];
+  assert.ok(html.includes(`<title>${title} — Sierra Lee</title>`));
+  assert.ok(html.includes(`property="og:title" content="${title}"`));
+  assert.match(html, /@bysierralee/);
   assert.deepEqual([...navigation.matchAll(/href="([^"]+)"/g)].map((entry) => entry[1]), expectedNav);
   assert.ok(navigation.includes(`href="${route}" aria-current="page"`), `Missing active navigation at ${route}`);
   assert.ok(html.includes(`href="https://bysierralee.com${route}"`), `Missing canonical at ${route}`);

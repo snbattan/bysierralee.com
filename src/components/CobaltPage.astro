@@ -12,6 +12,7 @@ const { label, description } = portfolioPages.find((page) => page.href === route
 
 <BaseLayout
   hideHeader
+  hideFooter
   title={label}
   description={description}
 >
@@ -38,10 +39,9 @@ const { label, description } = portfolioPages.find((page) => page.href === route
     display: grid;
     align-items: center;
     justify-items: center;
-    width: min(calc(100% - clamp(1.5rem, 6vw, 6rem)), 80rem);
-    min-block-size: clamp(14rem, 43vw, 35rem);
-    margin: clamp(0.75rem, 2.5vw, 2.5rem) auto;
-    border-radius: 0.55rem;
+    inline-size: 100%;
+    min-block-size: 100vh;
+    min-block-size: 100dvh;
     background:
       radial-gradient(ellipse at 91% 10%, #557ede73 0%, #3260c72f 41%, transparent 69%),
       linear-gradient(118deg, #142851 0%, #234492 56%, #3458a5 100%);
@@ -50,7 +50,6 @@ const { label, description } = portfolioPages.find((page) => page.href === route
     position: absolute;
     inset: 0;
     z-index: 1;
-    border-radius: inherit;
     overflow: hidden;
     mix-blend-mode: soft-light;
     opacity: .27;
